@@ -1,0 +1,428 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="description" content="Talo HairStudio by Tânia Lopes — cabeleireiro em Viseu. R. Dr. Asdrubal Moreira 152, 3500-003 Viseu. 935 263 267.">
+<link rel="icon" href="data:,">
+<title>Talo HairStudio by Tânia Lopes — Cabeleireiro em Viseu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+ --bg:#f7f2ea;--bg2:#efe6d8;--ink:#211a15;--muted:#5d5148;--copper:#a65a2e;--copper-d:#8a4822;
+ --line:rgba(33,26,21,.16);--card:#fffaf2;--dark:#241b14;
+ --serif:"Playfair Display",Georgia,"Times New Roman",serif;
+ --sans:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+ --pad:clamp(20px,5vw,72px);--bar:64px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased;padding-bottom:calc(var(--bar) + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+@media(min-width:861px){body{padding-bottom:0}}
+::selection{background:var(--copper);color:#fff}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--copper);outline-offset:3px;border-radius:4px}
+.skip{position:absolute;left:12px;top:12px;background:var(--ink);color:#fff;padding:12px 18px;z-index:200;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap}
+.skip:focus{clip-path:none;width:auto;height:auto}
+/* preload */
+#preload{position:fixed;inset:0;z-index:100;background:var(--dark);color:#f7f2ea;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;transition:opacity .55s ease,visibility .55s;cursor:pointer}
+#preload.done{opacity:0;visibility:hidden;pointer-events:none}
+#preload .pl-name{font-family:var(--serif);font-size:clamp(44px,12vw,84px);letter-spacing:.14em;line-height:1;animation:plIn .8s cubic-bezier(.22,1,.36,1) both}
+#preload .pl-sub{font-family:var(--serif);font-style:italic;color:#d8a97e;font-size:clamp(16px,4.5vw,22px);animation:plIn .8s .12s cubic-bezier(.22,1,.36,1) both}
+#preload .pl-line{width:120px;height:1px;background:rgba(247,242,234,.25);overflow:hidden}
+#preload .pl-line i{display:block;height:100%;width:100%;background:#d8a97e;transform-origin:left;animation:plBar .95s ease both}
+#preload small{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:rgba(247,242,234,.55)}
+@keyframes plIn{from{opacity:0;transform:translateY(18px);letter-spacing:.3em}to{opacity:1;transform:none}}
+@keyframes plBar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+/* header */
+header{position:fixed;inset:0 0 auto;z-index:60;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px var(--pad);transition:background .3s,box-shadow .3s}
+header.scrolled{background:rgba(247,242,234,.92);backdrop-filter:blur(12px);box-shadow:0 1px 0 var(--line)}
+header.menu-open{background:transparent;box-shadow:none;color:#f7f2ea}
+header.menu-open .brand span{color:#d8a97e}
+header.menu-open .burger{border-color:rgba(247,242,234,.45)}
+header.menu-open .burger i{background:#f7f2ea}
+.brand{text-decoration:none;line-height:1.05;min-height:44px;display:flex;flex-direction:column;justify-content:center}
+.brand b{font-family:var(--serif);font-weight:600;font-size:24px;letter-spacing:.18em}
+.brand span{font-family:var(--serif);font-style:italic;font-size:13px;color:var(--copper-d)}
+nav.desk{display:none;gap:34px;align-items:center}
+nav.desk a{text-decoration:none;font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-weight:500;padding:12px 2px;position:relative}
+nav.desk a::after{content:"";position:absolute;left:0;bottom:6px;height:1px;width:100%;background:var(--copper);transform:scaleX(0);transform-origin:right;transition:transform .35s}
+nav.desk a:hover::after{transform:scaleX(1);transform-origin:left}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:14px 28px;border-radius:999px;text-decoration:none;font-weight:600;font-size:15px;border:1px solid var(--ink);transition:transform .25s,background .25s,color .25s;cursor:pointer}
+.btn svg{width:18px;height:18px;flex:none}
+.btn:hover{transform:translateY(-2px)}
+.btn-solid{background:var(--ink);color:#f7f2ea}
+.btn-solid:hover{background:var(--copper-d);border-color:var(--copper-d)}
+.btn-ghost{background:transparent;color:var(--ink)}
+.btn-ghost:hover{background:rgba(33,26,21,.06)}
+nav.desk a.btn-head{min-height:44px;padding:10px 30px;font-size:14px;white-space:nowrap;letter-spacing:.02em;text-transform:none}
+nav.desk a.btn-head::after{display:none}
+.burger{display:inline-flex;flex-direction:column;justify-content:center;gap:6px;width:48px;height:48px;padding:12px;background:transparent;border:1px solid var(--line);border-radius:50%;cursor:pointer}
+.burger i{display:block;height:2px;background:var(--ink);transition:transform .3s,opacity .3s}
+.burger[aria-expanded="true"] i:nth-child(1){transform:translateY(8px) rotate(45deg)}
+.burger[aria-expanded="true"] i:nth-child(2){opacity:0}
+.burger[aria-expanded="true"] i:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
+.mmenu{position:fixed;inset:0;z-index:55;background:var(--dark);color:#f7f2ea;display:flex;flex-direction:column;justify-content:center;padding:96px var(--pad) 48px;clip-path:circle(0 at calc(100% - 44px) 40px);transition:clip-path .6s cubic-bezier(.22,1,.36,1);visibility:hidden}
+.mmenu.open{clip-path:circle(150% at calc(100% - 44px) 40px);visibility:visible}
+.mmenu a{font-family:var(--serif);font-size:clamp(34px,9vw,52px);text-decoration:none;padding:10px 0;border-bottom:1px solid rgba(247,242,234,.14);display:flex;justify-content:space-between;align-items:baseline}
+.mmenu a small{font-family:var(--sans);font-size:12px;letter-spacing:.2em;color:#d8a97e}
+.mmenu .mm-foot{margin-top:32px;color:rgba(247,242,234,.7);font-size:14px}
+@media(min-width:861px){nav.desk{display:flex}.burger{display:none}.mmenu{display:none}}
+/* hero */
+.hero{min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;position:relative;padding:120px var(--pad) 0;overflow:hidden;background:radial-gradient(1100px 620px at 85% -10%,#f3ddc4 0%,transparent 60%),radial-gradient(800px 500px at -10% 70%,#ecd9c2 0%,transparent 55%),var(--bg)}
+.arch{position:absolute;right:clamp(-90px,4vw,90px);top:12%;width:min(46vw,520px);aspect-ratio:3/4.4;border:1px solid rgba(166,90,46,.45);border-radius:999px 999px 0 0;pointer-events:none}
+.arch::before{content:"";position:absolute;inset:18px;border:1px solid rgba(166,90,46,.3);border-radius:inherit}
+.arch::after{content:"";position:absolute;inset:36px;border-radius:inherit;background:linear-gradient(165deg,rgba(216,169,126,.35),rgba(166,90,46,.12) 55%,transparent)}
+.strands{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.5}
+.strands path{fill:none;stroke:rgba(166,90,46,.35);stroke-width:1.2;stroke-dasharray:6 10;animation:flow 26s linear infinite}
+.strands path:nth-child(2){stroke:rgba(33,26,21,.18);animation-duration:34s;animation-direction:reverse}
+@keyframes flow{to{stroke-dashoffset:-640}}
+.paused .strands path,.paused .badge-rot,.paused .marquee-track{animation-play-state:paused}
+.hero-top{position:relative;z-index:2;display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:auto;padding-top:4vh}
+.pill{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:999px;padding:9px 16px;font-size:13px;font-weight:500;background:rgba(255,250,242,.7)}
+.pill svg{width:15px;height:15px;color:var(--copper)}
+.pill b{font-weight:600}
+.hero h1{position:relative;z-index:2;font-weight:400}
+.h1-small{display:block;font-size:clamp(13px,3.4vw,16px);letter-spacing:.34em;text-transform:uppercase;color:var(--copper-d);font-family:var(--sans);font-weight:600;margin-bottom:10px}
+.h1-talo{display:block;font-family:var(--serif);font-weight:500;font-size:clamp(84px,26vw,330px);line-height:.92;letter-spacing:.02em}
+.h1-talo .ltr{display:inline-block;animation:rise 1s cubic-bezier(.22,1,.36,1) both}
+.h1-talo .ltr:nth-child(2){animation-delay:.08s}.h1-talo .ltr:nth-child(3){animation-delay:.16s}.h1-talo .ltr:nth-child(4){animation-delay:.24s}
+@keyframes rise{from{opacity:0;transform:translateY(46px) rotate(2deg)}to{opacity:1;transform:none}}
+.h1-rest{display:block;font-family:var(--serif);font-size:clamp(30px,8.6vw,92px);line-height:1.05;letter-spacing:.01em;overflow-wrap:break-word}
+.h1-rest em{font-style:italic;color:var(--copper-d)}
+.hero-row{position:relative;z-index:2;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:24px;padding:30px 0 44px}
+.hero-lede{max-width:460px;font-size:clamp(16px,2.4vw,19px);color:var(--muted)}
+.hero-lede strong{color:var(--ink);font-weight:600}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:12px}
+.badge-rot{position:absolute;z-index:2;right:var(--pad);bottom:170px;width:118px;height:118px;animation:spin 18s linear infinite;display:none}
+.badge-rot text{font-size:10.5px;letter-spacing:.32em;text-transform:uppercase;fill:var(--copper-d);font-family:var(--sans);font-weight:600}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(min-width:861px){.badge-rot{display:block}}
+.hero-strip{position:relative;z-index:2;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr; }
+.hero-strip div{padding:16px 0;display:flex;gap:12px;align-items:center;font-size:14px;color:var(--muted)}
+.hero-strip svg{width:18px;height:18px;color:var(--copper);flex:none}
+.hero-strip b{color:var(--ink);font-weight:600}
+@media(min-width:761px){.hero-strip{grid-template-columns:repeat(3,1fr)}.hero-strip div{padding:18px 24px 18px 0}.hero-strip div+div{border-left:1px solid var(--line);padding-left:24px}}
+/* marquee */
+.marquee{background:var(--dark);color:#f7f2ea;overflow:hidden;padding:18px 0}
+.marquee-track{display:flex;gap:0;width:max-content;animation:mq 30s linear infinite}
+.marquee-track span{font-family:var(--serif);font-style:italic;font-size:22px;padding:0 26px;white-space:nowrap;display:flex;align-items:center;gap:52px}
+.marquee-track span::after{content:"";width:7px;height:7px;border-radius:50%;background:#d8a97e;flex:none}
+@keyframes mq{to{transform:translateX(-50%)}}
+/* sections */
+section{padding:clamp(72px,11vw,140px) var(--pad)}
+.wrap{max-width:1240px;margin:0 auto}
+.kicker{font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--copper-d);font-weight:600;display:flex;align-items:center;gap:14px;margin-bottom:22px}
+.kicker::before{content:"";width:44px;height:1px;background:var(--copper)}
+h2{font-family:var(--serif);font-weight:500;font-size:clamp(38px,7vw,72px);line-height:1.08;max-width:14ch}
+h2 em{font-style:italic;color:var(--copper-d)}
+.lede{margin-top:22px;max-width:620px;color:var(--muted);font-size:17px}
+html.js .reveal{opacity:0;transform:translateY(34px);transition:opacity .85s cubic-bezier(.22,1,.36,1),transform .85s cubic-bezier(.22,1,.36,1)}
+html.js .reveal.in{opacity:1;transform:none}
+.reveal.d1{transition-delay:.1s}.reveal.d2{transition-delay:.2s}.reveal.d3{transition-delay:.3s}
+/* sobre */
+.sobre-grid{display:grid;gap:48px;margin-top:8px}
+@media(min-width:961px){.sobre-grid{grid-template-columns:1.15fr .85fr;align-items:start}}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);margin-top:52px}
+.stats div{padding:24px 14px 4px 0}
+.stats div+div{border-left:1px solid var(--line);padding-left:18px}
+.stats b{font-family:var(--serif);font-weight:500;font-size:clamp(30px,6vw,52px);display:block;line-height:1}
+.stats span{font-size:13px;color:var(--muted);display:block;margin-top:8px}
+.quote-card{background:var(--card);border:1px solid var(--line);border-radius:28px 28px 28px 6px;padding:36px 32px;position:relative}
+.quote-card p{font-family:var(--serif);font-size:clamp(21px,3.4vw,27px);line-height:1.4}
+.quote-card footer{margin-top:22px;font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.stars{display:flex;gap:3px;color:var(--copper);margin-top:14px}
+.stars svg{width:18px;height:18px}
+/* especialidades */
+#especialidades{background:var(--bg2)}
+.spec-list{margin-top:56px;border-top:1px solid var(--line)}
+.spec{display:grid;grid-template-columns:auto 1fr;gap:8px 22px;padding:34px 6px;border-bottom:1px solid var(--line);align-items:baseline;transition:background .3s,padding-left .3s}
+.spec:hover{background:rgba(255,250,242,.65);padding-left:18px}
+.spec .num{font-family:var(--serif);font-style:italic;color:var(--copper-d);font-size:18px}
+.spec h3{font-family:var(--serif);font-weight:500;font-size:clamp(30px,6vw,54px);line-height:1.05}
+.spec p{grid-column:2;color:var(--muted);max-width:560px}
+.spec-note{margin-top:26px;color:var(--muted);font-size:15px;max-width:640px}
+.spec-note a{color:var(--copper-d);font-weight:600;text-underline-offset:3px}
+/* visita */
+.visit-grid{display:grid;gap:40px;margin-top:52px}
+@media(min-width:961px){.visit-grid{grid-template-columns:1fr 1fr}}
+.info-card{border:1px solid var(--line);border-radius:24px;padding:8px 30px;background:var(--card)}
+.info-row{display:flex;gap:18px;padding:24px 0;align-items:flex-start}
+.info-row+.info-row{border-top:1px solid var(--line)}
+.info-row .ic{width:48px;height:48px;flex:none;border-radius:50%;border:1px solid rgba(166,90,46,.4);display:flex;align-items:center;justify-content:center;color:var(--copper-d)}
+.info-row .ic svg{width:20px;height:20px}
+.info-row h3{font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:5px}
+.info-row p{font-size:17px;font-weight:500;line-height:1.45}
+.info-row a{text-decoration:none}
+.info-row a:hover{color:var(--copper-d);text-decoration:underline;text-underline-offset:3px}
+.cta-panel{background:var(--dark);color:#f7f2ea;border-radius:24px;padding:clamp(32px,5vw,52px);display:flex;flex-direction:column;justify-content:center;position:relative;overflow:hidden}
+.cta-panel::after{content:"T";font-family:var(--serif);font-style:italic;font-size:340px;line-height:1;position:absolute;right:-30px;bottom:-110px;color:rgba(216,169,126,.14);pointer-events:none}
+.cta-panel h3{font-family:var(--serif);font-weight:500;font-size:clamp(32px,5.6vw,50px);line-height:1.12;position:relative;z-index:1}
+.cta-panel h3 em{color:#d8a97e}
+.cta-panel p{color:rgba(247,242,234,.75);margin:18px 0 30px;max-width:420px;position:relative;z-index:1}
+.cta-panel .row{display:flex;flex-wrap:wrap;gap:12px;position:relative;z-index:1}
+.btn-light{background:#f7f2ea;color:var(--ink);border-color:#f7f2ea}
+.btn-light:hover{background:#d8a97e;border-color:#d8a97e}
+.btn-outline-l{background:transparent;color:#f7f2ea;border-color:rgba(247,242,234,.5)}
+.btn-outline-l:hover{border-color:#f7f2ea}
+/* footer */
+footer.site{background:var(--dark);color:#f7f2ea;padding:70px var(--pad) 40px}
+.foot-name{font-family:var(--serif);font-size:clamp(40px,9vw,110px);line-height:1.02}
+.foot-name em{color:#d8a97e}
+.foot-grid{display:flex;flex-wrap:wrap;gap:18px 44px;justify-content:space-between;border-top:1px solid rgba(247,242,234,.16);margin-top:44px;padding-top:28px;font-size:14px;color:rgba(247,242,234,.72)}
+.foot-grid a{color:#f7f2ea;text-decoration:none;padding:6px 0;display:inline-block}
+.foot-grid a:hover{color:#d8a97e}
+/* mobile bar + wa float */
+.mbar{position:fixed;left:0;right:0;bottom:0;z-index:65;display:grid;grid-template-columns:1fr 1.2fr 1fr;background:rgba(36,27,20,.97);backdrop-filter:blur(10px);padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+.mbar a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:var(--bar);color:#f7f2ea;text-decoration:none;font-size:12.5px;font-weight:600;letter-spacing:.04em}
+.mbar a svg{width:20px;height:20px}
+.mbar a.wa{background:#1faa55;color:#fff}
+.mbar a:active{opacity:.85}
+@media(min-width:861px){.mbar{display:none}}
+.wa-float{position:fixed;right:22px;bottom:22px;z-index:65;width:60px;height:60px;border-radius:50%;background:#1faa55;color:#fff;display:none;align-items:center;justify-content:center;box-shadow:0 12px 30px rgba(31,170,85,.4);transition:transform .25s}
+.wa-float:hover{transform:translateY(-3px) scale(1.04)}
+.wa-float svg{width:28px;height:28px}
+@media(min-width:861px){.wa-float{display:flex}}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ *,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}
+ .reveal{opacity:1;transform:none}
+ #preload{display:none}
+}
+</style>
+</head>
+<body>
+
+<div id="preload" role="button" tabindex="0" aria-label="A carregar — toque para entrar">
+  <div class="pl-name">TALO</div>
+  <div class="pl-sub">by Tânia Lopes</div>
+  <div class="pl-line"><i></i></div>
+  <small>Toque para entrar</small>
+</div>
+
+<header id="header">
+  <a class="brand" href="#inicio" aria-label="Talo HairStudio by Tânia Lopes — início"><b>TALO</b><span>by Tânia Lopes</span></a>
+  <nav class="desk" aria-label="Navegação principal">
+    <a href="#sobre">O estúdio</a>
+    <a href="#especialidades">Como marcar</a>
+    <a href="#visitar">Visitar</a>
+    <a class="btn btn-solid btn-head" href="tel:+351935263267">Ligar · 935 263 267</a>
+  </nav>
+  <button class="burger" id="burger" aria-expanded="false" aria-controls="mmenu" aria-label="Abrir menu"><i></i><i></i><i></i></button>
+</header>
+
+<div class="mmenu" id="mmenu" aria-hidden="true">
+  <nav aria-label="Menu">
+    <a href="#sobre">O estúdio <small>01</small></a>
+    <a href="#especialidades">Como marcar <small>02</small></a>
+    <a href="#visitar">Visitar <small>03</small></a>
+    <a href="tel:+351935263267">Ligar agora <small>935 263 267</small></a>
+  </nav>
+  <p class="mm-foot">R. Dr. Asdrubal Moreira 152<br>3500-003 Viseu</p>
+</div>
+
+<main id="conteudo">
+<section class="hero" id="inicio" style="padding-top:120px">
+  <div class="arch" aria-hidden="true"></div>
+  <svg class="strands" viewBox="0 0 1440 900" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M-40 700 C 360 520, 720 860, 1100 640 S 1420 420, 1500 460"/>
+    <path d="M-40 240 C 400 380, 820 120, 1180 300 S 1440 520, 1500 500"/>
+  </svg>
+  <div class="hero-top">
+    <span class="pill"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg><b>4,9</b>&nbsp;· 53 críticas de clientes</span>
+    <span class="pill">Cabeleireiro em Viseu</span>
+  </div>
+  <h1>
+    <span class="h1-small">HairStudio</span>
+    <span class="h1-talo" aria-label="Talo"><span class="ltr">T</span><span class="ltr">A</span><span class="ltr">L</span><span class="ltr">O</span></span>
+    <span class="h1-rest">by <em>Tânia Lopes</em></span>
+  </h1>
+  <div class="hero-row">
+    <p class="hero-lede">Um estúdio de cabeleireiro em Viseu com assinatura própria — <strong>cuidado capilar</strong> pensado para si, num espaço calmo e pessoal.</p>
+    <div class="hero-ctas">
+      <a class="btn btn-solid" href="https://wa.me/351935263267?text=Ol%C3%A1%20T%C3%A2nia%2C%20gostaria%20de%20marcar%20no%20Talo%20HairStudio." target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2z"/></svg>
+        Marcar no WhatsApp</a>
+      <a class="btn btn-ghost" href="#visitar">Como chegar</a>
+    </div>
+  </div>
+  <div class="hero-strip">
+    <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 21s-7-5.5-7-11a7 7 0 1 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg><span><b>R. Dr. Asdrubal Moreira 152</b>, 3500-003 Viseu</span></div>
+    <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg><span><b>935 263 267</b> — chamada ou WhatsApp</span></div>
+    <div><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg><span><b>4,9 em 5</b> nas críticas de clientes</span></div>
+  </div>
+</section>
+
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track" id="mqTrack">
+    <span>Cabeleireiro</span><span>Cuidado capilar</span><span>Talo HairStudio</span><span>by Tânia Lopes</span><span>Viseu</span>
+    <span>Cabeleireiro</span><span>Cuidado capilar</span><span>Talo HairStudio</span><span>by Tânia Lopes</span><span>Viseu</span>
+  </div>
+</div>
+
+<section id="sobre">
+  <div class="wrap sobre-grid">
+    <div>
+      <p class="kicker reveal">O estúdio</p>
+      <h2 class="reveal">O seu cabelo, com <em>assinatura</em> própria.</h2>
+      <p class="lede reveal d1">O Talo HairStudio é o espaço de Tânia Lopes em Viseu: um estúdio de cabeleireiro onde cada cliente é recebida pelo nome e cada visita é pensada à medida — do primeiro diagnóstico ao resultado final.</p>
+      <p class="lede reveal d2">Sem pressas e sem fórmulas iguais para toda a gente. É essa atenção ao detalhe que as clientes reconhecem nas críticas: <strong style="color:var(--ink)">4,9 em 5, em 53 avaliações</strong>.</p>
+      <div class="stats reveal d2">
+        <div><b data-count="4.9" data-dec="1">0,0</b><span>avaliação média</span></div>
+        <div><b data-count="53">0</b><span>críticas de clientes</span></div>
+        <div><b>Viseu</b><span>R. Dr. Asdrubal Moreira</span></div>
+      </div>
+    </div>
+    <aside class="quote-card reveal d1" aria-label="A promessa do estúdio e avaliação de clientes">
+      <p class="kicker" style="margin-bottom:16px">A promessa do estúdio</p>
+      <p>Atendimento personalizado e atenção ao detalhe, do primeiro diagnóstico ao resultado final.</p>
+      <div class="stars" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg>
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg>
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg>
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg>
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg>
+      </div>
+      <footer>4,9 · 53 críticas</footer>
+    </aside>
+  </div>
+</section>
+
+<section id="especialidades">
+  <div class="wrap">
+    <p class="kicker reveal">Como marcar</p>
+    <h2 class="reveal">Simples, direto, <em>pessoal</em>.</h2>
+    <div class="spec-list">
+      <article class="spec reveal">
+        <span class="num">01</span>
+        <h3>Fale com o estúdio</h3>
+        <p>Ligue ou envie uma mensagem no WhatsApp para o 935 263 267 e diga o que procura para o seu cabelo.</p>
+      </article>
+      <article class="spec reveal d1">
+        <span class="num">02</span>
+        <h3>Combine a sua visita</h3>
+        <p>A Tânia confirma consigo o melhor momento e o que faz sentido para o seu cabelo — sem fórmulas iguais para toda a gente.</p>
+      </article>
+      <article class="spec reveal d2">
+        <span class="num">03</span>
+        <h3>Visite-nos em Viseu</h3>
+        <p>Estamos na R. Dr. Asdrubal Moreira 152, 3500-003 Viseu. Use o botão “Como chegar” para abrir as indicações.</p>
+      </article>
+    </div>
+    <p class="spec-note reveal">O estúdio também está presente na <a href="https://www.fresha.com/pt-PT/lvp/talo-hairstudio-by-tania-lopes-rua-doutor-asdrubal-moreira-viseu-5zPDK7" target="_blank" rel="noopener">Fresha</a>. Para preços e disponibilidade, fale diretamente com o estúdio.</p>
+  </div>
+</section>
+
+<section id="visitar">
+  <div class="wrap">
+    <p class="kicker reveal">Visitar</p>
+    <h2 class="reveal">Passe pelo <em>estúdio</em>.</h2>
+    <div class="visit-grid">
+      <div class="info-card reveal">
+        <div class="info-row">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 21s-7-5.5-7-11a7 7 0 1 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg></span>
+          <div><h3>Morada</h3><p><a href="https://www.google.com/maps/search/?api=1&amp;query=Talo+HairStudio+by+T%C3%A2nia+Lopes%2C+R.+Dr.+Asdrubal+Moreira+152%2C+3500-003+Viseu" target="_blank" rel="noopener">R. Dr. Asdrubal Moreira 152<br>3500-003 Viseu</a></p></div>
+        </div>
+        <div class="info-row">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></span>
+          <div><h3>Telefone / WhatsApp</h3><p><a href="tel:+351935263267">935 263 267</a></p></div>
+        </div>
+        <div class="info-row">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg></span>
+          <div><h3>Avaliação</h3><p>4,9 em 5 · 53 críticas de clientes</p></div>
+        </div>
+      </div>
+      <div class="cta-panel reveal d1">
+        <h3>Pronta para a sua próxima <em>visita</em>?</h3>
+        <p>Envie uma mensagem no WhatsApp ou ligue para o estúdio e combine a sua marcação com a Tânia.</p>
+        <div class="row">
+          <a class="btn btn-light" href="https://wa.me/351935263267?text=Ol%C3%A1%20T%C3%A2nia%2C%20gostaria%20de%20marcar%20no%20Talo%20HairStudio." target="_blank" rel="noopener">WhatsApp</a>
+          <a class="btn btn-outline-l" href="https://www.google.com/maps/search/?api=1&amp;query=Talo+HairStudio+by+T%C3%A2nia+Lopes%2C+R.+Dr.+Asdrubal+Moreira+152%2C+3500-003+Viseu" target="_blank" rel="noopener">Como chegar</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="site">
+  <p class="foot-name">TALO <em>by Tânia Lopes</em></p>
+  <div class="foot-grid">
+    <span>R. Dr. Asdrubal Moreira 152, 3500-003 Viseu</span>
+    <span><a href="tel:+351935263267">935 263 267</a> · <a href="https://wa.me/351935263267" target="_blank" rel="noopener">WhatsApp</a> · <a href="https://www.fresha.com/pt-PT/lvp/talo-hairstudio-by-tania-lopes-rua-doutor-asdrubal-moreira-viseu-5zPDK7" target="_blank" rel="noopener">Fresha</a></span>
+    <span>Cabeleireiro em Viseu · 4,9 · 53 críticas</span>
+  </div>
+</footer>
+
+<nav class="mbar" aria-label="Ações rápidas">
+  <a href="tel:+351935263267"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>Ligar</a>
+  <a class="wa" href="https://wa.me/351935263267?text=Ol%C3%A1%20T%C3%A2nia%2C%20gostaria%20de%20marcar%20no%20Talo%20HairStudio." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2z"/></svg>WhatsApp</a>
+  <a href="https://www.google.com/maps/search/?api=1&amp;query=Talo+HairStudio+by+T%C3%A2nia+Lopes%2C+R.+Dr.+Asdrubal+Moreira+152%2C+3500-003+Viseu" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 21s-7-5.5-7-11a7 7 0 1 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>Como chegar</a>
+</nav>
+
+<a class="wa-float" href="https://wa.me/351935263267?text=Ol%C3%A1%20T%C3%A2nia%2C%20gostaria%20de%20marcar%20no%20Talo%20HairStudio." target="_blank" rel="noopener" aria-label="Falar no WhatsApp com o Talo HairStudio">
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2z"/></svg>
+</a>
+
+<script>
+(function(){
+ document.documentElement.classList.add('js');
+ var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ var pre=document.getElementById('preload');
+ function dismiss(){ if(!pre||pre.classList.contains('done'))return; pre.classList.add('done'); setTimeout(function(){ if(pre.parentNode)pre.parentNode.removeChild(pre); },650); }
+ if(reduced){ dismiss(); }
+ else{
+   var t=setTimeout(dismiss,1400);
+   pre.addEventListener('click',function(){clearTimeout(t);dismiss();});
+   pre.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '||e.key==='Escape'){clearTimeout(t);dismiss();}});
+ }
+ var header=document.getElementById('header');
+ function onScroll(){ header.classList.toggle('scrolled',window.scrollY>30); }
+ window.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+ var burger=document.getElementById('burger'),menu=document.getElementById('mmenu');
+ function setMenu(open){
+   burger.setAttribute('aria-expanded',open?'true':'false');
+   burger.setAttribute('aria-label',open?'Fechar menu':'Abrir menu');
+   menu.classList.toggle('open',open);
+   header.classList.toggle('menu-open',open);
+   menu.setAttribute('aria-hidden',open?'false':'true');
+   document.body.style.overflow=open?'hidden':'';
+   if(open){ var f=menu.querySelector('a'); if(f) f.focus(); }
+ }
+ burger.addEventListener('click',function(){ setMenu(burger.getAttribute('aria-expanded')!=='true'); });
+ menu.querySelectorAll('a').forEach(function(a){ a.addEventListener('click',function(){ setMenu(false); }); });
+ document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&menu.classList.contains('open')){ setMenu(false); burger.focus(); } });
+ /* reveal + counters */
+ function countUp(el){
+   var target=parseFloat(el.getAttribute('data-count')),dec=parseInt(el.getAttribute('data-dec')||'0',10);
+   if(reduced){ el.textContent=target.toFixed(dec).replace('.',','); return; }
+   var start=null,dur=1300;
+   function step(ts){ if(!start)start=ts; var p=Math.min((ts-start)/dur,1); var e=1-Math.pow(1-p,3);
+     el.textContent=(target*e).toFixed(dec).replace('.',','); if(p<1)requestAnimationFrame(step); }
+   requestAnimationFrame(step);
+ }
+ if('IntersectionObserver' in window){
+   var io=new IntersectionObserver(function(es){es.forEach(function(en){
+     if(en.isIntersecting){ en.target.classList.add('in');
+       en.target.querySelectorAll('[data-count]').forEach(countUp);
+       if(en.target.hasAttribute('data-count'))countUp(en.target);
+       io.unobserve(en.target); }
+   });},{threshold:.05,rootMargin:'0px 0px 18% 0px'});
+   document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});
+   setTimeout(function(){document.querySelectorAll('.reveal:not(.in)').forEach(function(el){el.classList.add('in');el.querySelectorAll('[data-count]').forEach(countUp);});},4000);
+   /* pause ambient animation off-screen */
+   var io2=new IntersectionObserver(function(es){es.forEach(function(en){
+     en.target.classList.toggle('paused',!en.isIntersecting);
+   });},{threshold:0});
+   document.querySelectorAll('.hero,.marquee').forEach(function(el){io2.observe(el);});
+ }else{
+   document.querySelectorAll('.reveal').forEach(function(el){el.classList.add('in');});
+   document.querySelectorAll('[data-count]').forEach(countUp);
+ }
+})();
+</script>
+</body>
+</html>

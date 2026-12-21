@@ -1,0 +1,645 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark light">
+<meta name="description" content="ProjectCar — detailing, lavagem, polimento e pintura automóvel em Vila Chã de Sá, Viseu. Avaliação Google 5,0 com 26 críticas.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23D6006D'/%3E%3Ctext x='32' y='42' font-family='Arial' font-weight='900' font-style='italic' font-size='26' fill='white' text-anchor='middle'%3EPC%3C/text%3E%3C/svg%3E">
+<title>ProjectCar — Detailing em Vila Chã de Sá, Viseu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,700;0,800;0,900;1,800;1,900&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --graphite:#111014; --graphite2:#1a171e; --panel:#211c28;
+  --pearl:#f4f1f5; --pearl2:#ece6ef; --silver:#c9c2d1;
+  --magenta:#d6006d; --magenta-deep:#a80057; --magenta-bright:#ff4fa3; --magenta-soft:#ff8ac2;
+  --violet:#7b2ff7; --violet-soft:#b388ff;
+  --ink:#f4f1f5; --muted:#cfc8d8; --dark-ink:#1c1622; --dark-muted:#554a63;
+  --line:rgba(244,241,245,.14); --line-dark:rgba(28,22,34,.14);
+  --wa:#1fa855; --radius:22px;
+  --bottom-pad:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--graphite);color:var(--ink);font-family:"Manrope",system-ui,sans-serif;line-height:1.55;overflow-x:hidden;padding-bottom:calc(76px + var(--bottom-pad))}
+@media(min-width:860px){body{padding-bottom:0}}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--magenta-soft);outline-offset:3px;border-radius:6px}
+.light :focus-visible{outline-color:var(--magenta-deep)}
+.wrap{width:min(1180px,100% - 40px);margin-inline:auto}
+h1,h2,h3{font-family:"Montserrat",sans-serif;line-height:.98;margin:0;text-transform:uppercase}
+p{margin:0}
+
+/* ---------- preload ---------- */
+.preload{position:fixed;inset:0;z-index:100;background:radial-gradient(640px 420px at 50% 42%,rgba(214,0,109,.34),transparent 65%),var(--graphite);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;
+  animation:preloadOut .45s ease .85s forwards}
+.preload .emblem{width:104px;height:104px;animation:preloadPulse .85s cubic-bezier(.22,1,.36,1) both}
+.preload p{font-family:"Montserrat",sans-serif;font-weight:800;font-style:italic;letter-spacing:.18em;text-transform:uppercase;font-size:.95rem;color:var(--pearl)}
+.preload p b{color:var(--magenta-bright)}
+.preload-skip{appearance:none;border:1px solid rgba(255,138,194,.65);background:rgba(214,0,109,.18);color:var(--pearl);
+  font:inherit;font-weight:800;min-height:48px;padding:0 22px;border-radius:999px;cursor:pointer;max-width:calc(100vw - 40px)}
+.preload-skip:hover{background:rgba(214,0,109,.32)}
+.preload.preload-done{animation:none;opacity:0;transition:opacity .25s ease}
+.motion-paused{animation-play-state:paused!important}
+@keyframes preloadPulse{from{opacity:0;transform:scale(.82) rotate(-4deg)}to{opacity:1;transform:none}}
+@keyframes preloadOut{to{opacity:0;visibility:hidden;pointer-events:none}}
+
+/* ---------- PC emblem (original badge) ---------- */
+.emblem{display:inline-block;flex:none;filter:drop-shadow(0 10px 24px rgba(214,0,109,.45))}
+.emblem svg{display:block;width:100%;height:100%}
+
+/* ---------- top bar ---------- */
+.topbar{position:absolute;inset:0 0 auto;z-index:20}
+.topbar .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:18px}
+.brand{display:inline-flex;align-items:center;gap:12px;text-decoration:none;min-height:48px}
+.brand .emblem{width:46px;height:46px}
+.brand-name{font-family:"Montserrat",sans-serif;font-weight:900;font-style:italic;font-size:1.28rem;letter-spacing:.02em;text-transform:uppercase}
+.brand-name b{color:var(--magenta-bright)}
+.topnav{display:none;gap:28px;align-items:center}
+.topnav a{text-decoration:none;color:var(--muted);font-weight:700;min-height:44px;display:inline-flex;align-items:center}
+.topnav a:hover{color:var(--ink)}
+.top-phone{border:1px solid rgba(255,79,163,.55);border-radius:999px;padding:0 18px;color:var(--ink)!important;background:rgba(214,0,109,.16)}
+@media(min-width:860px){.topnav{display:flex}}
+.topbar .wrap{position:relative}
+.menu-button{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-width:96px;min-height:48px;padding:0 16px;
+  border:1px solid rgba(255,138,194,.6);border-radius:999px;background:rgba(17,16,20,.72);color:var(--pearl);
+  font:inherit;font-weight:800;cursor:pointer;backdrop-filter:blur(10px);transition:background .25s ease,border-color .25s ease}
+.menu-button:hover{background:rgba(214,0,109,.24);border-color:var(--magenta-soft)}
+.menu-button svg{width:20px;height:20px;flex:none}
+.menu-button .menu-close{display:none}
+.menu-button[aria-expanded="true"] .menu-open{display:none}
+.menu-button[aria-expanded="true"] .menu-close{display:block}
+.mobile-menu{position:absolute;top:calc(100% + 10px);left:0;right:0;z-index:30;display:grid;gap:4px;padding:10px;
+  border:1px solid rgba(255,138,194,.45);border-radius:20px;background:rgba(17,16,20,.96);
+  box-shadow:0 24px 54px rgba(0,0,0,.42);backdrop-filter:blur(16px)}
+.mobile-menu[hidden]{display:none}
+.mobile-menu a{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:52px;padding:0 16px;
+  border-radius:14px;color:var(--pearl);font-weight:800;text-decoration:none}
+.mobile-menu a:hover,.mobile-menu a:focus-visible{background:rgba(214,0,109,.2)}
+.mobile-menu a::after{content:"→";color:var(--magenta-soft);font-family:"Montserrat",sans-serif;font-weight:900}
+@media(max-width:420px){
+  .brand{gap:9px}
+  .brand .emblem{width:40px;height:40px}
+  .brand-name{font-size:1.05rem}
+  .menu-button{min-width:88px;padding:0 13px}
+}
+@media(min-width:860px){.menu-button,.mobile-menu{display:none!important}}
+
+/* ---------- hero ---------- */
+.hero{position:relative;min-height:100svh;padding-bottom:calc(82px + var(--bottom-pad));display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;
+  background:
+    radial-gradient(920px 540px at 88% -12%,rgba(214,0,109,.42),transparent 62%),
+    radial-gradient(720px 520px at -12% 92%,rgba(123,47,247,.30),transparent 62%),
+    linear-gradient(165deg,#19141f 0%,var(--graphite) 62%)}
+.hero::before{content:"";position:absolute;inset:0;pointer-events:none;background:
+  repeating-linear-gradient(115deg,transparent 0 118px,rgba(244,241,245,.03) 118px 119px)}
+.hero::after{content:"";position:absolute;right:-18%;top:0;width:46%;height:130%;pointer-events:none;transform:rotate(14deg);
+  background:linear-gradient(90deg,transparent,rgba(214,0,109,.14) 55%,rgba(123,47,247,.10));}
+.hero-glow{position:absolute;width:560px;height:560px;border-radius:50%;right:-160px;top:6%;
+  background:radial-gradient(circle,rgba(255,79,163,.22),transparent 65%);filter:blur(10px);pointer-events:none;
+  transition:transform .8s cubic-bezier(.22,1,.36,1)}
+.hero-inner{position:relative;z-index:2;padding-top:96px;width:min(1180px,100% - 40px);margin-inline:auto}
+.hero-badge{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.hero-badge .emblem{width:72px;height:72px}
+.rating-pill{display:inline-flex;align-items:center;gap:9px;border:1px solid rgba(255,138,194,.55);background:rgba(214,0,109,.16);
+  border-radius:999px;padding:9px 16px;font-weight:700;font-size:.95rem;color:var(--pearl)}
+.stars{color:var(--magenta-soft);letter-spacing:2px;font-size:.9rem}
+.hero h1{font-size:clamp(2.85rem,14.5vw,8.2rem);white-space:nowrap;font-weight:900;font-style:italic;margin-top:20px;letter-spacing:-.01em}
+.hero h1 .l1{display:block;color:var(--pearl)}
+.hero h1 .l2{display:block;background:linear-gradient(92deg,var(--magenta-bright),var(--magenta) 55%,var(--violet));
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+@supports not (-webkit-background-clip:text){.hero h1 .l2{color:var(--magenta-bright)}}
+.hero-sub{margin-top:16px;font-size:clamp(1.08rem,2.6vw,1.35rem);color:var(--muted);max-width:34rem}
+.hero-sub strong{color:var(--pearl);font-weight:800}
+.hero-ctas{display:flex;flex-wrap:nowrap;gap:10px;margin-top:22px}
+.hero-ctas .btn{flex:1;padding:0 14px;white-space:nowrap}
+@media(min-width:640px){.hero-ctas .btn{flex:none;padding:0 26px}}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 26px;border-radius:999px;
+  font-weight:800;font-size:1.02rem;text-decoration:none;border:1px solid transparent;transition:transform .25s ease,background .25s ease,border-color .25s ease}
+.btn svg{width:20px;height:20px;flex:none}
+.btn:hover{transform:translateY(-2px)}
+.btn-wa{background:var(--wa);color:#04150a}
+.btn-wa:hover{background:#25c05f}
+.btn-ghost{border-color:var(--line);color:var(--pearl);background:rgba(244,241,245,.05)}
+.btn-ghost:hover{border-color:rgba(255,138,194,.7)}
+.btn-magenta{background:linear-gradient(115deg,var(--magenta-bright),var(--magenta) 60%,#b8005f);color:#fff;
+  box-shadow:0 14px 34px rgba(214,0,109,.38)}
+.btn-magenta:hover{background:linear-gradient(115deg,#ff6ab0,var(--magenta) 60%,var(--magenta-deep))}
+
+/* car line art */
+.car-stage{position:relative;z-index:1;margin-top:10px}
+.car-stage svg{display:block;width:100%;height:auto;max-height:300px}
+.car-body{fill:none;stroke:rgba(244,241,245,.9);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.car-detail{fill:none;stroke:rgba(255,138,194,.85);stroke-width:2.4;stroke-linecap:round}
+.car-glass{fill:rgba(123,47,247,.14);stroke:rgba(244,241,245,.5);stroke-width:2}
+.car-wheel{fill:var(--graphite);stroke:rgba(244,241,245,.9);stroke-width:3}
+.car-hub{fill:none;stroke:var(--magenta-bright);stroke-width:2.4}
+.shine-line{fill:none;stroke:url(#shineGrad);stroke-width:5;stroke-linecap:round;stroke-dasharray:190 760;stroke-dashoffset:950;
+  animation:sweep 5.5s cubic-bezier(.4,0,.2,1) infinite}
+@keyframes sweep{0%{stroke-dashoffset:950;opacity:0}18%{opacity:1}62%{stroke-dashoffset:0;opacity:1}82%,100%{stroke-dashoffset:-190;opacity:0}}
+.floor-line{stroke:rgba(244,241,245,.18);stroke-width:1.5}
+.floor-glow{fill:rgba(214,0,109,.16)}
+
+.hero-stats{position:relative;z-index:2;border-top:1px solid var(--line);background:rgba(17,16,20,.55);backdrop-filter:blur(6px)}
+.hero-stats .wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding-block:12px 14px}
+.stat b{font-family:"Montserrat",sans-serif;font-weight:900;font-style:italic;font-size:clamp(1.6rem,6vw,2.5rem);line-height:1;display:block;color:var(--magenta-soft)}
+.stat span{color:var(--muted);font-size:.9rem;font-weight:600}
+@media(min-width:860px){
+  .hero{padding-bottom:0}
+  .hero-inner{padding-top:118px}
+  .hero-badge .emblem{width:88px;height:88px}
+  .car-stage{margin-top:-26px}
+  .hero-stats .wrap{padding-block:22px 26px}
+}
+
+/* ---------- marquee ---------- */
+.marquee{background:linear-gradient(92deg,var(--magenta-deep),var(--magenta) 55%,var(--violet));color:#fff;overflow:hidden}
+.marquee-track{display:flex;width:max-content;animation:marquee 26s linear infinite}
+.marquee-track span{font-family:"Montserrat",sans-serif;font-weight:800;font-style:italic;text-transform:uppercase;letter-spacing:.1em;
+  font-size:1.05rem;padding:13px 0;white-space:nowrap}
+.marquee-track i{font-style:normal;margin:0 22px;opacity:.65}
+@keyframes marquee{to{transform:translateX(-50%)}}
+
+/* ---------- sections ---------- */
+section{padding-block:clamp(64px,10vw,110px)}
+.eyebrow{color:var(--magenta-soft);font-weight:800;letter-spacing:.22em;text-transform:uppercase;font-size:.82rem;margin-bottom:14px}
+.light .eyebrow{color:var(--magenta-deep)}
+h2{font-size:clamp(2.3rem,7.5vw,4.3rem);font-weight:900;font-style:italic}
+.lead{color:var(--muted);font-size:1.12rem;max-width:40rem;margin-top:16px}
+.light{background:linear-gradient(180deg,var(--pearl),var(--pearl2));color:var(--dark-ink)}
+.light .lead{color:var(--dark-muted)}
+
+.reveal.in{animation:fadeUp .8s cubic-bezier(.22,1,.36,1) both}
+@keyframes fadeUp{from{opacity:.25;transform:translateY(22px)}to{opacity:1;transform:none}}
+
+/* services (pearl) */
+.svc-tabs{display:flex;gap:10px;flex-wrap:wrap;margin-top:38px}
+.svc-tab{appearance:none;border:1.5px solid rgba(168,0,87,.4);background:rgba(255,255,255,.55);color:var(--dark-muted);cursor:pointer;
+  font:inherit;font-weight:800;min-height:50px;padding:0 22px;border-radius:999px;transition:all .25s ease}
+.svc-tab:hover{color:var(--dark-ink);border-color:var(--magenta)}
+.svc-tab[aria-selected="true"]{background:linear-gradient(115deg,var(--magenta),var(--violet));color:#fff;border-color:transparent;
+  box-shadow:0 12px 28px rgba(214,0,109,.32)}
+.svc-panel{margin-top:22px;border:1px solid var(--line-dark);border-radius:var(--radius);
+  background:linear-gradient(150deg,#ffffff,var(--pearl));color:var(--dark-ink);
+  padding:clamp(26px,5vw,48px);display:grid;gap:26px;position:relative;overflow:hidden;
+  box-shadow:0 24px 50px rgba(28,22,34,.10)}
+.svc-panel::before{content:"";position:absolute;left:0;top:0;bottom:0;width:7px;
+  background:linear-gradient(180deg,var(--magenta),var(--violet))}
+.svc-panel::after{content:attr(data-num);position:absolute;right:8px;top:-26px;font-family:"Montserrat",sans-serif;
+  font-weight:900;font-style:italic;font-size:10.5rem;line-height:1;color:rgba(214,0,109,.09);pointer-events:none}
+.svc-panel h3{font-size:clamp(2rem,6vw,3.2rem);font-weight:900;font-style:italic;position:relative;z-index:1}
+.svc-panel p{color:var(--dark-muted);font-size:1.1rem;max-width:38rem;position:relative;z-index:1;margin-top:10px}
+.svc-panel .btn{justify-self:start;position:relative;z-index:1}
+.svc-fade{animation:svcIn .55s cubic-bezier(.22,1,.36,1)}
+@keyframes svcIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media(min-width:860px){.svc-panel{grid-template-columns:1.2fr .8fr;align-items:center}.svc-panel .btn{justify-self:end}}
+
+/* process (graphite) */
+.steps{display:grid;gap:14px;margin-top:40px}
+.step{border:1px solid var(--line);border-radius:var(--radius);padding:28px;background:linear-gradient(155deg,var(--panel),var(--graphite2))}
+.step b.num{font-family:"Montserrat",sans-serif;font-weight:900;font-style:italic;font-size:2.3rem;line-height:1;display:block;margin-bottom:14px;
+  background:linear-gradient(92deg,var(--magenta-soft),var(--violet-soft));-webkit-background-clip:text;background-clip:text;color:transparent}
+@supports not (-webkit-background-clip:text){.step b.num{color:var(--magenta-soft)}}
+.step h3{font-size:1.4rem;font-weight:800;margin-bottom:8px}
+.step p{color:var(--muted)}
+@media(min-width:860px){.steps{grid-template-columns:repeat(3,1fr)}}
+
+/* rating (magenta) */
+.rating{background:
+  radial-gradient(820px 440px at 50% -10%,rgba(255,255,255,.20),transparent 62%),
+  linear-gradient(135deg,var(--magenta-deep),var(--magenta) 55%,var(--violet));
+  color:#fff;text-align:center}
+.rating .eyebrow{color:#ffd7ea}
+.rating .big{font-family:"Montserrat",sans-serif;font-weight:900;font-style:italic;font-size:clamp(5.6rem,24vw,10.5rem);line-height:.95}
+.rating .big sup{font-size:.32em;color:#ffd7ea}
+.rating .stars{font-size:1.6rem;letter-spacing:8px;display:block;margin:8px 0 14px;color:#fff}
+.rating p{color:#ffe9f4;font-size:1.12rem}
+.rating p strong{color:#fff}
+
+/* contact (pearl) */
+.contact-grid{display:grid;gap:14px;margin-top:40px}
+.info-card{border:1px solid var(--line-dark);border-radius:var(--radius);padding:28px;background:rgba(255,255,255,.72)}
+.info-card .label{color:var(--magenta-deep);font-weight:800;letter-spacing:.18em;text-transform:uppercase;font-size:.8rem;margin-bottom:10px}
+.info-card .value{font-size:1.25rem;font-weight:700;line-height:1.4;color:var(--dark-ink)}
+.info-card a.value{text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
+.info-card a.value:hover{color:var(--magenta-deep)}
+@media(min-width:860px){.contact-grid{grid-template-columns:1.2fr .8fr}}
+.contact-ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.light .btn-ghost{border-color:rgba(28,22,34,.3);color:var(--dark-ink);background:rgba(255,255,255,.6)}
+.light .btn-ghost:hover{border-color:var(--magenta)}
+
+footer{background:var(--graphite);border-top:1px solid var(--line);padding-block:34px calc(34px + var(--bottom-pad));color:var(--muted)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:14px 28px;justify-content:space-between;align-items:center}
+footer .brand-name{color:var(--pearl);font-size:1.15rem}
+footer .emblem{width:40px;height:40px}
+footer a{min-height:44px;display:inline-flex;align-items:center}
+
+/* mobile contact bar */
+.mobile-bar{position:fixed;left:0;right:0;bottom:0;z-index:50;display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:8px;
+  padding:10px 12px calc(10px + var(--bottom-pad));background:rgba(17,16,20,.94);backdrop-filter:blur(14px);border-top:1px solid rgba(255,79,163,.35)}
+.mobile-bar a{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;border-radius:14px;
+  text-decoration:none;font-weight:800;font-size:.88rem;white-space:nowrap;padding:0 6px;border:1px solid var(--line);color:var(--pearl);background:rgba(244,241,245,.05)}
+.mobile-bar a svg{width:19px;height:19px;flex:none}
+.mobile-bar a.wa{background:var(--wa);color:#04150a;border-color:transparent}
+@media(min-width:860px){.mobile-bar{display:none}}
+
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  .preload{display:none}
+  .reveal{opacity:1;transform:none}
+  .marquee-track{animation:none}
+  .shine-line{animation:none;opacity:0}
+}
+</style>
+</head>
+<body>
+
+<!-- PRELOAD -->
+<div class="preload" id="preload">
+  <span class="emblem" aria-hidden="true"><svg viewBox="0 0 96 96"><defs><linearGradient id="pcg0" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff4fa3"/><stop offset=".55" stop-color="#d6006d"/><stop offset="1" stop-color="#7b2ff7"/></linearGradient></defs><rect x="4" y="4" width="88" height="88" rx="24" fill="url(#pcg0)"/><path d="M4 40 L92 14 L92 34 L4 62 Z" fill="rgba(255,255,255,.22)"/><text x="48" y="62" font-family="Montserrat,Arial,sans-serif" font-weight="900" font-style="italic" font-size="38" fill="#fff" text-anchor="middle">PC</text><path d="M74 16 l2.4 6 6 2.4 -6 2.4 -2.4 6 -2.4-6 -6-2.4 6-2.4Z" fill="#fff"/></svg></span>
+  <p aria-hidden="true">Project<b>Car</b></p>
+  <button class="preload-skip" id="preloadSkip" type="button">Saltar introdução</button>
+</div>
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="#inicio" aria-label="ProjectCar — início">
+      <span class="emblem" aria-hidden="true"><svg viewBox="0 0 96 96"><defs><linearGradient id="pcg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff4fa3"/><stop offset=".55" stop-color="#d6006d"/><stop offset="1" stop-color="#7b2ff7"/></linearGradient></defs><rect x="4" y="4" width="88" height="88" rx="24" fill="url(#pcg1)"/><path d="M4 40 L92 14 L92 34 L4 62 Z" fill="rgba(255,255,255,.22)"/><text x="48" y="62" font-family="Montserrat,Arial,sans-serif" font-weight="900" font-style="italic" font-size="38" fill="#fff" text-anchor="middle">PC</text><path d="M74 16 l2.4 6 6 2.4 -6 2.4 -2.4 6 -2.4-6 -6-2.4 6-2.4Z" fill="#fff"/></svg></span>
+      <span class="brand-name">Project<b>Car</b></span>
+    </a>
+    <nav class="topnav" aria-label="Navegação principal">
+      <a href="#servicos">Serviços</a>
+      <a href="#avaliacoes">Avaliações</a>
+      <a href="#contacto">Contacto</a>
+      <a class="top-phone" href="tel:+351922251626">922 251 626</a>
+    </nav>
+    <button class="menu-button" id="menuButton" type="button" aria-expanded="false" aria-controls="mobileMenu" aria-label="Abrir menu de navegação">
+      <svg class="menu-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      <svg class="menu-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      <span>Menu</span>
+    </button>
+    <nav class="mobile-menu" id="mobileMenu" aria-label="Navegação por secções" hidden>
+      <a href="#inicio">Início</a>
+      <a href="#servicos">Serviços</a>
+      <a href="#avaliacoes">Avaliações</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+  </div>
+</header>
+
+<main id="inicio">
+  <!-- HERO -->
+  <div class="hero" id="hero">
+    <div class="hero-glow" id="heroGlow" aria-hidden="true"></div>
+    <div class="hero-inner">
+      <div class="hero-badge">
+        <span class="emblem" aria-hidden="true"><svg viewBox="0 0 96 96"><defs><linearGradient id="pcg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff4fa3"/><stop offset=".55" stop-color="#d6006d"/><stop offset="1" stop-color="#7b2ff7"/></linearGradient></defs><rect x="4" y="4" width="88" height="88" rx="24" fill="url(#pcg2)"/><path d="M4 40 L92 14 L92 34 L4 62 Z" fill="rgba(255,255,255,.22)"/><text x="48" y="62" font-family="Montserrat,Arial,sans-serif" font-weight="900" font-style="italic" font-size="38" fill="#fff" text-anchor="middle">PC</text><path d="M74 16 l2.4 6 6 2.4 -6 2.4 -2.4 6 -2.4-6 -6-2.4 6-2.4Z" fill="#fff"/></svg></span>
+        <span class="rating-pill"><span class="stars" aria-hidden="true">★★★★★</span> 5,0 no Google · 26 críticas</span>
+      </div>
+      <h1><span class="l1">Project</span><span class="l2">Car</span></h1>
+      <p class="hero-sub"><strong>Detailing, lavagem, polimento e pintura automóvel</strong> em Vila Chã de Sá, Viseu. O cuidado que o seu carro merece, ao detalhe.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-wa" href="https://wa.me/351922251626" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3Z"/></svg>
+          WhatsApp
+        </a>
+        <a class="btn btn-ghost" href="tel:+351922251626">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8.1 10a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.9.5 2.9.7a2 2 0 0 1 1.6 1.9Z"/></svg>
+          Ligar agora
+        </a>
+      </div>
+    </div>
+
+    <div class="car-stage wrap" aria-hidden="true">
+      <svg viewBox="0 0 960 300" role="img" aria-label="">
+        <defs>
+          <linearGradient id="shineGrad" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#ff4fa3" stop-opacity="0"/>
+            <stop offset=".5" stop-color="#ffd7ea"/>
+            <stop offset="1" stop-color="#7b2ff7" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+        <ellipse class="floor-glow" cx="480" cy="262" rx="430" ry="20"/>
+        <line class="floor-line" x1="20" y1="262" x2="940" y2="262"/>
+        <path class="car-glass" d="M300 150 C340 104 402 82 478 80 C556 82 618 106 664 148 L612 152 C580 118 534 102 478 101 C420 102 372 120 342 152 Z"/>
+        <path class="car-body" d="M46 214 C60 186 96 172 160 164 C220 157 262 154 300 150 C340 104 402 82 478 80 C556 82 618 106 664 148 C740 154 826 164 884 184 C916 195 928 208 924 226 C921 240 906 246 880 247 L806 248 A62 62 0 0 0 682 248 L300 248 A62 62 0 0 0 176 248 L84 247 C56 246 40 234 46 214 Z"/>
+        <path class="shine-line" d="M46 214 C60 186 96 172 160 164 C220 157 262 154 300 150 C340 104 402 82 478 80 C556 82 618 106 664 148 C740 154 826 164 884 184 C916 195 928 208 924 226"/>
+        <path class="car-detail" d="M120 196 C300 182 640 182 852 202"/>
+        <path class="car-detail" d="M452 156 L446 238 M640 160 L652 238"/>
+        <path class="car-detail" d="M470 178 h44 M560 178 h40"/>
+        <path class="car-detail" d="M62 206 h52 M856 206 h52"/>
+        <g>
+          <circle class="car-wheel" cx="238" cy="248" r="46"/>
+          <circle class="car-hub" cx="238" cy="248" r="24"/>
+          <path class="car-hub" d="M238 224 v48 M214 248 h48 M221 231 l34 34 M255 231 l-34 34"/>
+          <circle class="car-wheel" cx="744" cy="248" r="46"/>
+          <circle class="car-hub" cx="744" cy="248" r="24"/>
+          <path class="car-hub" d="M744 224 v48 M720 248 h48 M727 231 l34 34 M761 231 l-34 34"/>
+        </g>
+      </svg>
+    </div>
+
+    <div class="hero-stats">
+      <div class="wrap">
+        <div class="stat"><b>5,0</b><span>avaliação no Google</span></div>
+        <div class="stat"><b>26</b><span>críticas de clientes</span></div>
+        <div class="stat"><b>4</b><span>serviços automóvel</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MARQUEE -->
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track" id="marqueeTrack">
+      <span>Detailing<i>✦</i>Lavagem<i>✦</i>Polimento<i>✦</i>Pintura automóvel<i>✦</i>Vila Chã de Sá · Viseu<i>✦</i></span>
+    </div>
+  </div>
+
+  <!-- SERVIÇOS -->
+  <section id="servicos" class="light">
+    <div class="wrap">
+      <div class="reveal">
+        <p class="eyebrow">Serviços</p>
+        <h2>Cuidado completo,<br>do brilho à pintura</h2>
+        <p class="lead">Quatro serviços para manter o seu automóvel com o melhor aspeto. Escolha um serviço e fale diretamente com a ProjectCar.</p>
+      </div>
+
+      <div class="svc-tabs" role="tablist" aria-label="Serviços da ProjectCar">
+        <button class="svc-tab" role="tab" id="tab-0" aria-selected="true" aria-controls="svcPanel" data-i="0">Detailing</button>
+        <button class="svc-tab" role="tab" id="tab-1" aria-selected="false" aria-controls="svcPanel" data-i="1" tabindex="-1">Lavagem</button>
+        <button class="svc-tab" role="tab" id="tab-2" aria-selected="false" aria-controls="svcPanel" data-i="2" tabindex="-1">Polimento</button>
+        <button class="svc-tab" role="tab" id="tab-3" aria-selected="false" aria-controls="svcPanel" data-i="3" tabindex="-1">Pintura</button>
+      </div>
+
+      <div class="svc-panel" id="svcPanel" role="tabpanel" aria-labelledby="tab-0" data-num="01">
+        <div>
+          <h3 id="svcTitle">Detailing</h3>
+          <p id="svcText">Tratamento detalhado do automóvel, com atenção a cada superfície, para recuperar e preservar o aspeto do seu carro.</p>
+        </div>
+        <a class="btn btn-magenta" href="https://wa.me/351922251626" target="_blank" rel="noopener">Pedir informações</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMO FUNCIONA -->
+  <section>
+    <div class="wrap">
+      <div class="reveal">
+        <p class="eyebrow">Como funciona</p>
+        <h2>Simples, em três passos</h2>
+      </div>
+      <div class="steps">
+        <article class="step reveal">
+          <b class="num">01</b>
+          <h3>Fale connosco</h3>
+          <p>Ligue para o 922 251 626 ou envie uma mensagem no WhatsApp.</p>
+        </article>
+        <article class="step reveal">
+          <b class="num">02</b>
+          <h3>Diga o que procura</h3>
+          <p>Detailing, lavagem, polimento ou pintura — conte-nos o que o seu carro precisa.</p>
+        </article>
+        <article class="step reveal">
+          <b class="num">03</b>
+          <h3>Combine o serviço</h3>
+          <p>Combine diretamente com a ProjectCar em Vila Chã de Sá, Viseu.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- AVALIAÇÕES -->
+  <section class="rating" id="avaliacoes">
+    <div class="wrap reveal">
+      <p class="eyebrow">Avaliações no Google</p>
+      <div class="big"><span id="ratingNum">5,0</span><sup>/5</sup></div>
+      <span class="stars" role="img" aria-label="Cinco estrelas">★★★★★</span>
+      <p>Avaliação de <strong>5,0</strong> com <strong>26 críticas</strong> no Google.</p>
+    </div>
+  </section>
+
+  <!-- CONTACTO -->
+  <section id="contacto" class="light">
+    <div class="wrap">
+      <div class="reveal">
+        <p class="eyebrow">Onde estamos</p>
+        <h2>Visite a ProjectCar</h2>
+        <p class="lead">Em Vila Chã de Sá, a poucos minutos de Viseu.</p>
+      </div>
+      <div class="contact-grid">
+        <div class="info-card">
+          <p class="label">Morada</p>
+          <p class="value">R. Castelo 9010 Rc Esq<br>3500-227 Vila Chã de Sá (Viseu)</p>
+        </div>
+        <div class="info-card">
+          <p class="label">Telefone</p>
+          <a class="value" href="tel:+351922251626">922 251 626</a>
+        </div>
+      </div>
+      <div class="contact-ctas">
+        <a class="btn btn-wa" href="https://wa.me/351922251626" target="_blank" rel="noopener">WhatsApp</a>
+        <a class="btn btn-magenta" href="tel:+351922251626">Ligar agora</a>
+        <a class="btn btn-ghost" href="https://www.google.com/maps/search/?api=1&amp;query=ProjectCar%2C+R.+Castelo+9010+Rc+Esq%2C+3500-227+Vila+Ch%C3%A3+de+S%C3%A1%2C+Viseu" target="_blank" rel="noopener">Como chegar</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="brand" href="#inicio" aria-label="ProjectCar — voltar ao início">
+      <span class="emblem" aria-hidden="true"><svg viewBox="0 0 96 96"><defs><linearGradient id="pcg3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff4fa3"/><stop offset=".55" stop-color="#d6006d"/><stop offset="1" stop-color="#7b2ff7"/></linearGradient></defs><rect x="4" y="4" width="88" height="88" rx="24" fill="url(#pcg3)"/><path d="M4 40 L92 14 L92 34 L4 62 Z" fill="rgba(255,255,255,.22)"/><text x="48" y="62" font-family="Montserrat,Arial,sans-serif" font-weight="900" font-style="italic" font-size="38" fill="#fff" text-anchor="middle">PC</text><path d="M74 16 l2.4 6 6 2.4 -6 2.4 -2.4 6 -2.4-6 -6-2.4 6-2.4Z" fill="#fff"/></svg></span>
+      <span class="brand-name">Project<b>Car</b></span>
+    </a>
+    <span>R. Castelo 9010 Rc Esq, 3500-227 Vila Chã de Sá (Viseu)</span>
+    <a href="tel:+351922251626">922 251 626</a>
+  </div>
+</footer>
+
+<!-- BARRA MÓVEL -->
+<nav class="mobile-bar" aria-label="Contacto rápido">
+  <a href="tel:+351922251626">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8.1 10a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.9.5 2.9.7a2 2 0 0 1 1.6 1.9Z"/></svg>
+    Ligar
+  </a>
+  <a class="wa" href="https://wa.me/351922251626" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3Z"/></svg>
+    WhatsApp
+  </a>
+  <a href="https://www.google.com/maps/search/?api=1&amp;query=ProjectCar%2C+R.+Castelo+9010+Rc+Esq%2C+3500-227+Vila+Ch%C3%A3+de+S%C3%A1%2C+Viseu" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+    Como chegar
+  </a>
+</nav>
+
+<script>
+(function(){
+  "use strict";
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* preload: skippable by touch/click/key, short auto exit, CSS failsafe hides it even without JS */
+  var preload = document.getElementById("preload");
+  if (preload){
+    if (reduced){ preload.remove(); }
+    else {
+      var preloadDone = false;
+      var dismissPreload = function(){
+        if (preloadDone) return;
+        preloadDone = true;
+        document.removeEventListener("keydown", preloadKey);
+        if (preload.contains(document.activeElement)) document.activeElement.blur();
+        preload.setAttribute("aria-hidden", "true");
+        preload.classList.add("preload-done");
+        setTimeout(function(){ preload.remove(); }, 280);
+      };
+      var preloadKey = function(e){
+        if (e.key === "Escape" || e.key === "Enter" || e.key === " " || e.key === "Spacebar"){
+          e.preventDefault();
+          dismissPreload();
+        }
+      };
+      preload.addEventListener("pointerdown", dismissPreload);
+      document.addEventListener("keydown", preloadKey);
+      /* failsafe: remove from DOM after the CSS auto fade */
+      setTimeout(function(){
+        if (!preloadDone){ preloadDone = true; document.removeEventListener("keydown", preloadKey); }
+        preload.remove();
+      }, 1500);
+    }
+  }
+
+  /* mobile section menu */
+  var menuButton = document.getElementById("menuButton");
+  var mobileMenu = document.getElementById("mobileMenu");
+  if (menuButton && mobileMenu){
+    var setMenu = function(open, returnFocus){
+      mobileMenu.hidden = !open;
+      menuButton.setAttribute("aria-expanded", open ? "true" : "false");
+      menuButton.setAttribute("aria-label", open ? "Fechar menu de navegação" : "Abrir menu de navegação");
+      if (!open && returnFocus) menuButton.focus();
+    };
+    var menuIsOpen = function(){ return menuButton.getAttribute("aria-expanded") === "true"; };
+
+    menuButton.addEventListener("click", function(){ setMenu(!menuIsOpen(), false); });
+    mobileMenu.querySelectorAll("a").forEach(function(link){
+      link.addEventListener("click", function(){ setMenu(false, false); });
+    });
+    document.addEventListener("keydown", function(e){
+      if (e.key === "Escape" && menuIsOpen()) setMenu(false, true);
+    });
+    document.addEventListener("pointerdown", function(e){
+      if (menuIsOpen() && !mobileMenu.contains(e.target) && !menuButton.contains(e.target)){
+        setMenu(false, false);
+      }
+    });
+    var desktopMenuQuery = window.matchMedia("(min-width: 860px)");
+    var closeMenuOnDesktop = function(e){ if (e.matches) setMenu(false, false); };
+    if (desktopMenuQuery.addEventListener) desktopMenuQuery.addEventListener("change", closeMenuOnDesktop);
+    else if (desktopMenuQuery.addListener) desktopMenuQuery.addListener(closeMenuOnDesktop);
+  }
+
+  /* duplicate marquee content for a seamless loop */
+  var track = document.getElementById("marqueeTrack");
+  if (track) track.innerHTML += track.innerHTML;
+
+  /* pause infinite decorative animations off-screen or while the document is hidden */
+  var motionItems = [];
+  var shine = document.querySelector(".shine-line");
+  var heroEl = document.getElementById("hero");
+  if (shine && heroEl) motionItems.push({ el: shine, watch: heroEl, visible: true });
+  if (track) motionItems.push({ el: track, watch: track.parentElement || track, visible: true });
+  var applyMotionState = function(){
+    motionItems.forEach(function(item){
+      item.el.classList.toggle("motion-paused", reduced || document.hidden || !item.visible);
+    });
+  };
+  if ("IntersectionObserver" in window){
+    var motionIO = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        motionItems.forEach(function(item){
+          if (item.watch === en.target) item.visible = en.isIntersecting;
+        });
+      });
+      applyMotionState();
+    }, { threshold: 0 });
+    motionItems.forEach(function(item){ motionIO.observe(item.watch); });
+  }
+  /* without IntersectionObserver the animations simply keep running while visible;
+     the document-hidden pause below still applies */
+  document.addEventListener("visibilitychange", applyMotionState);
+  applyMotionState();
+
+  /* service tabs */
+  var services = [
+    { num:"01", title:"Detailing",
+      text:"Tratamento detalhado do automóvel, com atenção a cada superfície, para recuperar e preservar o aspeto do seu carro." },
+    { num:"02", title:"Lavagem",
+      text:"Lavagem automóvel cuidada, para devolver ao seu carro um aspeto limpo e bem tratado no dia a dia." },
+    { num:"03", title:"Polimento",
+      text:"Polimento da pintura para realçar o brilho e melhorar o acabamento da carroçaria do seu automóvel." },
+    { num:"04", title:"Pintura automóvel",
+      text:"Pintura automóvel para renovar o aspeto do seu carro. Fale com a ProjectCar sobre o que pretende pintar." }
+  ];
+  var tabs = Array.prototype.slice.call(document.querySelectorAll(".svc-tab"));
+  var panel = document.getElementById("svcPanel");
+  var title = document.getElementById("svcTitle");
+  var text = document.getElementById("svcText");
+
+  function select(i, focus){
+    tabs.forEach(function(t, j){
+      t.setAttribute("aria-selected", j === i ? "true" : "false");
+      t.tabIndex = j === i ? 0 : -1;
+    });
+    panel.setAttribute("aria-labelledby", tabs[i].id);
+    panel.setAttribute("data-num", services[i].num);
+    title.textContent = services[i].title;
+    text.textContent = services[i].text;
+    if (!reduced){
+      panel.classList.remove("svc-fade");
+      void panel.offsetWidth;
+      panel.classList.add("svc-fade");
+    }
+    if (focus) tabs[i].focus();
+  }
+  tabs.forEach(function(tab, i){
+    tab.addEventListener("click", function(){ select(i, false); });
+    tab.addEventListener("keydown", function(e){
+      var n = null;
+      if (e.key === "ArrowRight") n = (i + 1) % tabs.length;
+      if (e.key === "ArrowLeft") n = (i - 1 + tabs.length) % tabs.length;
+      if (n !== null){ e.preventDefault(); select(n, true); }
+    });
+  });
+
+  /* scroll reveal */
+  var revealEls = document.querySelectorAll(".reveal");
+  if (reduced || !("IntersectionObserver" in window)){
+    revealEls.forEach(function(el){ el.classList.add("in"); });
+  } else {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (en.isIntersecting){ en.target.classList.add("in"); io.unobserve(en.target); }
+      });
+    }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+    revealEls.forEach(function(el){ io.observe(el); });
+  }
+
+  /* soft glow follows the pointer in the hero (desktop, motion allowed) */
+  var hero = document.getElementById("hero");
+  var glow = document.getElementById("heroGlow");
+  if (hero && glow && !reduced && window.matchMedia("(pointer: fine)").matches){
+    hero.addEventListener("pointermove", function(e){
+      var r = hero.getBoundingClientRect();
+      var x = (e.clientX - r.left) / r.width - 0.5;
+      var y = (e.clientY - r.top) / r.height - 0.5;
+      glow.style.transform = "translate(" + (x * 70) + "px," + (y * 50) + "px)";
+    });
+  }
+})();
+</script>
+</body>
+</html>

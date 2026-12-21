@@ -1,0 +1,766 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="Visecar — Oficina de Reparações Automóveis em Viseu. Manutenção e reparação mecânica na Rua das Costeiras. Ligue 232 440 238.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='47' fill='%23063F3A' stroke='%23EFE3C8' stroke-width='4'/%3E%3Cpath d='M27 27 L50 73 L73 27' fill='none' stroke='%23C6F135' stroke-width='15' stroke-linecap='square' stroke-linejoin='miter'/%3E%3Cpath d='M27 27 L50 73 L73 27' fill='none' stroke='%23063F3A' stroke-width='5' stroke-dasharray='7 6'/%3E%3C/svg%3E">
+<title>Visecar — Oficina de Reparações Automóveis · Viseu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,400..900;1,62..125,400..900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --petrol:#063F3A; --petrol-2:#0A4F47; --petrol-3:#0E6156; --petrol-deep:#042B27;
+  --lime:#C6F135; --lime-ink:#173006;
+  --sand:#EFE3C8; --sand-2:#E2D2AC;
+  --ink:#F7F0DC; --muted:#C9DBC6; --muted-dark:#3E554B;
+  --line:rgba(239,227,200,.18); --line-dark:rgba(6,63,58,.2);
+  --radius:22px;
+  --font:"Archivo",Arial,Helvetica,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --ease:cubic-bezier(.22,1,.36,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;overflow-x:hidden}
+body{
+  font-family:var(--font);background:var(--petrol);color:var(--ink);
+  line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden;
+  padding-bottom:calc(64px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+}
+@media(min-width:861px){body{padding-bottom:0}}
+::selection{background:var(--lime);color:var(--lime-ink)}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:3px solid var(--lime);outline-offset:3px;border-radius:6px}
+img,svg{display:block;max-width:100%}
+.wrap{width:min(1240px,100% - 40px);margin-inline:auto}
+@media(min-width:861px){.wrap{width:min(1240px,100% - 96px)}}
+.mono{font-family:var(--mono)}
+.skip-link{position:fixed;left:16px;top:-80px;z-index:200;background:var(--lime);color:var(--lime-ink);
+  padding:12px 18px;border-radius:999px;font-weight:700;transition:top .25s var(--ease)}
+.skip-link:focus{top:16px}
+
+/* ---------- Preload ---------- */
+#preload{position:fixed;inset:0;z-index:300;background:var(--petrol);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;
+  transition:opacity .55s var(--ease),visibility .55s}
+#preload.done{opacity:0;visibility:hidden;pointer-events:none}
+#preload .pl-word{display:flex;overflow:hidden;font-weight:850;font-stretch:112%;
+  font-size:clamp(2.4rem,11vw,5.5rem);letter-spacing:.01em;line-height:1;color:var(--sand)}
+#preload .pl-word span{display:inline-block;transform:translateY(110%);animation:plUp .7s var(--ease) forwards}
+#preload .pl-word span:nth-child(2){animation-delay:.05s}#preload .pl-word span:nth-child(3){animation-delay:.1s}
+#preload .pl-word span:nth-child(4){animation-delay:.15s}#preload .pl-word span:nth-child(5){animation-delay:.2s}
+#preload .pl-word span:nth-child(6){animation-delay:.25s}#preload .pl-word span:nth-child(7){animation-delay:.3s}
+#preload .pl-word span.dot{color:var(--lime)}
+@keyframes plUp{to{transform:translateY(0)}}
+#preload .pl-track{width:min(300px,62vw);height:3px;background:rgba(239,227,200,.18);border-radius:99px;overflow:hidden}
+#preload .pl-bar{height:100%;width:0;background:var(--lime);border-radius:99px;animation:plBar 1.15s var(--ease) forwards}
+@keyframes plBar{to{width:100%}}
+#preload .pl-sub{font-family:var(--mono);font-size:.72rem;letter-spacing:.32em;text-transform:uppercase;color:var(--muted)}
+#preload button{position:absolute;bottom:calc(28px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));right:22px;
+  min-height:44px;padding:10px 20px;border:1px solid var(--line);border-radius:999px;background:transparent;
+  color:var(--sand);font:600 .85rem var(--font);cursor:pointer}
+#preload button:hover{border-color:var(--lime);color:var(--lime)}
+
+/* ---------- Header ---------- */
+header{position:fixed;inset:0 0 auto 0;z-index:120;transition:background .35s,border-color .35s,backdrop-filter .35s;
+  border-bottom:1px solid transparent}
+header.scrolled{background:rgba(6,63,58,.86);backdrop-filter:blur(14px);border-color:var(--line)}
+.header-in{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:68px}
+.wordmark{font-weight:850;font-stretch:112%;font-size:1.28rem;letter-spacing:.02em;color:var(--sand);
+  display:inline-flex;align-items:center;gap:11px;min-height:44px}
+.emblem{flex:none;border-radius:50%}
+header .emblem{width:44px;height:44px}
+.hero-emblem{width:80px;height:80px;margin:0 auto 18px}
+@media(max-width:560px){.hero-emblem{width:60px;height:60px;margin-bottom:14px}
+  header .emblem{width:40px;height:40px}.wordmark{font-size:1.14rem;gap:9px}}
+.footer-brand{display:flex;align-items:center;gap:14px}
+.footer-brand .emblem{width:56px;height:56px}
+#preload .pl-emblem{width:104px;height:104px;animation:plEmblem .85s var(--ease) both}
+@keyframes plEmblem{from{opacity:0;transform:translateY(16px) scale(.92)}to{opacity:1;transform:none}}
+.wordmark i{font-style:normal;color:var(--lime)}
+nav.main{display:none;gap:6px}
+nav.main a{padding:10px 14px;border-radius:999px;font-weight:600;font-size:.95rem;color:var(--muted);
+  transition:color .25s,background .25s;display:inline-flex;align-items:center;min-height:44px}
+nav.main a:hover{color:var(--sand);background:rgba(239,227,200,.08)}
+.header-cta{display:none;align-items:center;gap:8px;background:var(--lime);color:var(--lime-ink);
+  font-weight:750;padding:11px 20px;border-radius:999px;min-height:44px;transition:transform .25s var(--ease),background .25s}
+.header-cta:hover{background:#DCFF70;transform:translateY(-1px)}
+.burger{display:inline-flex;flex-direction:column;justify-content:center;gap:6px;width:48px;height:48px;
+  border:1px solid var(--line);border-radius:14px;background:rgba(239,227,200,.05);cursor:pointer;padding:0 13px}
+.burger span{display:block;height:2px;background:var(--sand);border-radius:2px;transition:transform .3s var(--ease),opacity .3s}
+.burger[aria-expanded="true"] span:nth-child(1){transform:translateY(8px) rotate(45deg)}
+.burger[aria-expanded="true"] span:nth-child(2){opacity:0}
+.burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
+@media(min-width:861px){nav.main{display:flex}.header-cta{display:inline-flex}.burger{display:none}}
+.mobile-menu{position:fixed;inset:0;z-index:110;background:rgba(4,43,39,.97);backdrop-filter:blur(10px);
+  display:flex;flex-direction:column;justify-content:center;padding:96px 28px 120px;
+  opacity:0;visibility:hidden;transition:opacity .35s var(--ease),visibility .35s}
+.mobile-menu.open{opacity:1;visibility:visible}
+.mobile-menu a.mm-link{font-size:clamp(2rem,9vw,2.9rem);font-weight:800;font-stretch:108%;color:var(--sand);
+  padding:12px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;min-height:64px}
+.mobile-menu a.mm-link small{font-family:var(--mono);font-size:.75rem;color:var(--lime);letter-spacing:.2em}
+.mobile-menu .mm-call{margin-top:30px;background:var(--lime);color:var(--lime-ink);font-weight:800;
+  text-align:center;padding:18px;border-radius:16px;font-size:1.1rem;min-height:56px}
+
+/* ---------- Hero ---------- */
+.hero{position:relative;min-height:100svh;min-height:100dvh;display:flex;flex-direction:column;
+  justify-content:flex-end;overflow:hidden;padding-top:84px;
+  background:
+    radial-gradient(1100px 560px at 82% -10%,rgba(198,241,53,.16),transparent 60%),
+    radial-gradient(900px 700px at -15% 30%,rgba(14,97,86,.65),transparent 62%),
+    linear-gradient(180deg,#0A554C 0%,var(--petrol) 55%,var(--petrol-deep) 100%)}
+.hero-grid-bg{position:absolute;inset:0;opacity:.5;pointer-events:none;
+  background-image:linear-gradient(rgba(239,227,200,.045) 1px,transparent 1px),
+                   linear-gradient(90deg,rgba(239,227,200,.045) 1px,transparent 1px);
+  background-size:72px 72px;
+  -webkit-mask-image:radial-gradient(90% 70% at 50% 30%,#000 30%,transparent 100%);
+          mask-image:radial-gradient(90% 70% at 50% 30%,#000 30%,transparent 100%)}
+.hero-meta{position:relative;z-index:2;width:min(1320px,100% - 40px);margin:6px auto 0;
+  display:flex;justify-content:space-between;gap:16px;font-family:var(--mono);font-size:.68rem;
+  letter-spacing:.24em;text-transform:uppercase;color:rgba(201,219,198,.85)}
+.hero-meta span:last-child{text-align:right}
+@media(max-width:560px){.hero-meta span:first-child{display:none}.hero-meta{justify-content:center}}
+.hero-in{position:relative;z-index:2;width:min(1320px,100% - 32px);margin-inline:auto;margin-top:auto;text-align:center}
+@media(min-width:861px){.hero-in{width:min(1320px,100% - 80px)}}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:10px;font-family:var(--mono);
+  font-size:.72rem;letter-spacing:.3em;text-transform:uppercase;color:var(--muted);
+  border:1px solid var(--line);border-radius:999px;padding:9px 16px;background:rgba(6,63,58,.45)}
+.hero-eyebrow b{width:7px;height:7px;border-radius:50%;background:var(--lime);flex:none;
+  box-shadow:0 0 0 0 rgba(198,241,53,.5);animation:pulse 2.6s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 9px rgba(198,241,53,0)}100%{box-shadow:0 0 0 0 rgba(198,241,53,0)}}
+h1.hero-name{margin-top:18px;font-weight:880;font-stretch:104%;line-height:.94;letter-spacing:-.01em;
+  font-size:14.2vw;color:var(--sand);white-space:nowrap;text-transform:uppercase}
+h1.hero-name .accent{color:transparent;-webkit-text-stroke:2px var(--lime)}
+@supports not (-webkit-text-stroke:1px black){h1.hero-name .accent{color:var(--lime)}}
+@media(min-width:861px){h1.hero-name{font-size:min(11.2vw,176px);font-stretch:112%}}
+@media(max-width:560px){
+  .hero-eyebrow{font-size:.6rem;letter-spacing:.2em;padding:8px 13px;text-align:center}
+  .hero-sub{margin-top:16px;font-size:1rem}
+  .hero-ctas{margin-top:22px}
+  .hero-rating{margin-top:16px}
+}
+.hero-sub{margin:22px auto 0;max-width:640px;font-size:clamp(1.02rem,2.6vw,1.28rem);color:#E6EDD6}
+.hero-sub strong{color:var(--sand)}
+.hero-ctas{margin-top:30px;display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;
+  padding:14px 28px;border-radius:999px;font-weight:750;font-size:1rem;cursor:pointer;border:1px solid transparent;
+  transition:transform .25s var(--ease),background .25s,border-color .25s,color .25s}
+.btn svg{width:19px;height:19px;flex:none}
+.btn-lime{background:var(--lime);color:var(--lime-ink)}
+.btn-lime:hover{background:#DCFF70;transform:translateY(-2px)}
+.btn-ghost{border-color:rgba(239,227,200,.35);color:var(--sand);background:rgba(6,63,58,.35)}
+.btn-ghost:hover{border-color:var(--lime);color:var(--lime);transform:translateY(-2px)}
+.btn-dark{background:var(--petrol);color:var(--sand)}
+.btn-dark:hover{background:var(--petrol-3);transform:translateY(-2px)}
+.hero-rating{margin-top:22px;display:inline-flex;align-items:center;gap:10px;color:var(--muted);font-size:.95rem;flex-wrap:wrap;justify-content:center}
+.stars{display:inline-flex;gap:2px;color:var(--lime)}
+.stars svg{width:17px;height:17px}
+.hero-rating b{color:var(--sand)}
+.hero-car{position:relative;z-index:1;width:min(860px,92vw);margin:2px auto -6px}
+@media(max-width:560px){.hero-car{width:min(380px,94vw)}}
+.hero-car .car-body{stroke-dasharray:2400;stroke-dashoffset:2400}
+.loaded .hero-car .car-body{animation:draw 2.2s var(--ease) .25s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.road-dash{animation:road 1.1s linear infinite}
+@keyframes road{to{transform:translateX(-56px)}}
+.hero-arc{position:relative;z-index:3;margin-top:6px}
+.hero-arc svg{width:100%;height:auto}
+.arc-stats{position:absolute;inset:auto 0 0 0;display:grid;grid-template-columns:repeat(3,1fr);
+  width:min(1180px,100% - 32px);margin-inline:auto;padding-bottom:clamp(14px,4vw,40px);gap:8px}
+.arc-stat{text-align:center;padding:0 4px}
+.arc-stat .num{font-family:var(--mono);font-size:.68rem;letter-spacing:.28em;color:var(--petrol);opacity:.65}
+.arc-stat .val{font-weight:850;font-stretch:108%;color:var(--petrol);line-height:1.05;
+  font-size:clamp(1.15rem,4.6vw,2.3rem)}
+.arc-stat .lab{font-size:clamp(.72rem,2.4vw,.92rem);color:var(--muted-dark);font-weight:600}
+@media(max-width:560px){.arc-stat .lab{display:block;line-height:1.25}}
+
+/* reveal: visível por omissão; o JS só esconde o que está abaixo do ecrã */
+.rv{transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.rv.pre{opacity:0;transform:translateY(26px)}
+.rv.in{opacity:1;transform:none}
+.rv-d1{transition-delay:.08s}.rv-d2{transition-delay:.16s}.rv-d3{transition-delay:.24s}
+
+/* ---------- Marquee ---------- */
+.marquee{background:var(--lime);color:var(--lime-ink);overflow:hidden;padding:13px 0;
+  border-block:1px solid rgba(6,63,58,.25)}
+.marquee-track{display:flex;gap:0;width:max-content;animation:mq 26s linear infinite}
+.marquee.paused .marquee-track{animation-play-state:paused}
+.marquee-track span{font-weight:800;font-stretch:108%;letter-spacing:.06em;text-transform:uppercase;
+  font-size:.98rem;padding:0 18px;white-space:nowrap;display:inline-flex;align-items:center;gap:36px}
+.marquee-track span::after{content:"";width:20px;height:6px;border-radius:3px;background:var(--petrol);flex:none;transform:rotate(-24deg)}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* ---------- Sections ---------- */
+section{padding:clamp(72px,11vw,128px) 0}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-bottom:clamp(36px,6vw,60px)}
+.kicker{font-family:var(--mono);font-size:.72rem;letter-spacing:.32em;text-transform:uppercase;
+  display:inline-flex;align-items:center;gap:12px;color:var(--lime)}
+.kicker::before{content:"";width:34px;height:2px;background:var(--lime)}
+h2{font-size:clamp(2.1rem,6.4vw,3.9rem);font-weight:850;font-stretch:108%;line-height:1.02;letter-spacing:-.01em;margin-top:14px}
+h2 em{font-style:normal;color:var(--lime)}
+.sec-head p{max-width:420px;color:var(--muted);font-size:1.02rem}
+
+/* Oficina */
+.oficina-grid{display:grid;gap:22px}
+@media(min-width:961px){.oficina-grid{grid-template-columns:1.15fr .85fr;gap:28px}}
+.statement{font-size:clamp(1.5rem,4.4vw,2.5rem);font-weight:700;font-stretch:104%;line-height:1.22;color:var(--sand)}
+.statement em{font-style:normal;color:var(--lime)}
+.oficina-copy p{color:var(--muted);margin-top:20px;font-size:1.05rem;max-width:56ch}
+.fact-row{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:34px}
+.fact{border-top:2px solid var(--line);padding-top:14px}
+.fact .fv{font-size:clamp(1.5rem,5vw,2.2rem);font-weight:850;font-stretch:108%;color:var(--sand);line-height:1}
+.fact .fv small{color:var(--lime);font-size:.55em}
+.fact .fl{color:var(--muted);font-size:.88rem;margin-top:6px;font-weight:600}
+.panel{background:linear-gradient(160deg,var(--petrol-3),var(--petrol-2));border:1px solid var(--line);
+  border-radius:var(--radius);padding:clamp(24px,4vw,36px);position:relative;overflow:hidden}
+.panel::after{content:"V";position:absolute;right:-18px;bottom:-72px;font-size:230px;font-weight:900;
+  font-stretch:115%;color:transparent;-webkit-text-stroke:1.5px rgba(198,241,53,.22);line-height:1;pointer-events:none}
+.panel h3{font-size:1.25rem;font-weight:800;font-stretch:106%;color:var(--sand);margin-bottom:18px}
+.hours{width:100%;border-collapse:collapse;position:relative;z-index:1}
+.hours td{padding:11px 0;border-bottom:1px solid var(--line);font-size:.98rem}
+.hours td:last-child{text-align:right;font-family:var(--mono);font-size:.9rem;color:var(--sand)}
+.hours tr.closed td{color:var(--muted)}
+.hours tr.today td{color:var(--lime);font-weight:700}
+.hours tr.today td:last-child{color:var(--lime)}
+.panel .note{margin-top:16px;color:var(--muted);font-size:.9rem;position:relative;z-index:1}
+.panel .note b{color:var(--sand)}
+
+/* Serviços / passos */
+.servicos{background:var(--sand);color:var(--petrol);border-radius:clamp(28px,5vw,48px);
+  margin-inline:10px;padding-inline:0}
+@media(min-width:861px){.servicos{margin-inline:22px}}
+.servicos .kicker{color:#2F5D0E}.servicos .kicker::before{background:#2F5D0E}
+.servicos h2 em{color:#2F5D0E}
+.servicos .sec-head p{color:var(--muted-dark)}
+.scope-grid{display:grid;gap:16px;margin-bottom:18px}
+@media(min-width:861px){.scope-grid{grid-template-columns:1fr 1fr}}
+.scope{border:1.5px solid var(--line-dark);border-radius:var(--radius);padding:clamp(24px,4vw,36px);
+  background:rgba(255,255,255,.35);transition:transform .35s var(--ease),border-color .35s,background .35s}
+.scope:hover{transform:translateY(-4px);border-color:rgba(6,63,58,.45);background:rgba(255,255,255,.6)}
+.scope .icon{width:56px;height:56px;border-radius:16px;background:var(--petrol);color:var(--lime);
+  display:grid;place-items:center;margin-bottom:20px}
+.scope .icon svg{width:28px;height:28px}
+.scope h3{font-size:1.45rem;font-weight:820;font-stretch:106%;margin-bottom:10px}
+.scope p{color:var(--muted-dark);font-size:1.02rem}
+.steps{display:grid;gap:16px;margin-top:16px}
+@media(min-width:861px){.steps{grid-template-columns:repeat(3,1fr)}}
+.step{background:var(--petrol);color:var(--sand);border-radius:var(--radius);padding:clamp(24px,4vw,34px);
+  position:relative;overflow:hidden;transition:transform .35s var(--ease)}
+.step:hover{transform:translateY(-4px)}
+.step .n{font-family:var(--mono);color:var(--lime);letter-spacing:.25em;font-size:.75rem}
+.step h3{font-size:1.3rem;font-weight:800;font-stretch:106%;margin:14px 0 10px}
+.step p{color:var(--muted);font-size:.99rem}
+.step .big-n{position:absolute;right:8px;top:-26px;font-size:110px;font-weight:900;color:rgba(198,241,53,.1);line-height:1}
+.servicos .cta-row{margin-top:34px;display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.servicos .cta-row p{color:var(--muted-dark);font-weight:600}
+.servicos :focus-visible{outline-color:var(--petrol)}
+
+/* Avaliações */
+.rating-grid{display:grid;gap:22px;align-items:stretch}
+@media(min-width:961px){.rating-grid{grid-template-columns:.8fr 1.2fr;gap:28px}}
+.rating-card{background:linear-gradient(165deg,var(--petrol-3),var(--petrol-2));border:1px solid var(--line);
+  border-radius:var(--radius);padding:clamp(28px,4.5vw,44px);display:flex;flex-direction:column;justify-content:center}
+.rating-big{font-size:clamp(4.6rem,14vw,7.5rem);font-weight:900;font-stretch:110%;line-height:.95;color:var(--sand)}
+.rating-big small{font-size:.32em;color:var(--muted);font-weight:700}
+.rating-card .stars{margin:16px 0 10px}
+.rating-card .stars svg{width:24px;height:24px}
+.rating-card p{color:var(--muted)}
+.rating-card p b{color:var(--sand)}
+.quotes{display:grid;gap:16px}
+@media(min-width:641px){.quotes{grid-template-columns:1fr 1fr}}
+.quote{border:1px solid var(--line);border-radius:var(--radius);padding:26px;
+  background:rgba(239,227,200,.03);transition:transform .35s var(--ease),border-color .35s}
+.quote:hover{transform:translateY(-4px);border-color:rgba(198,241,53,.45)}
+.quote .stars{margin-bottom:14px}
+.quote blockquote{font-size:1.06rem;color:var(--sand);line-height:1.5;font-weight:560}
+.quote figcaption{margin-top:16px;color:var(--muted);font-size:.88rem;font-family:var(--mono)}
+.quote figcaption b{color:var(--lime);font-weight:600}
+
+/* Contactos */
+.contactos{padding-bottom:clamp(80px,12vw,140px)}
+.contact-panel{position:relative;overflow:hidden;border-radius:clamp(28px,5vw,44px);
+  background:radial-gradient(800px 420px at 85% 0%,rgba(198,241,53,.16),transparent 60%),
+             linear-gradient(160deg,var(--petrol-3),#042B27);
+  border:1px solid var(--line);padding:clamp(34px,6vw,68px);text-align:center}
+.contact-panel h2{margin-top:12px}
+.contact-panel .kicker{justify-content:center}
+.contact-panel .kicker::after{content:"";width:34px;height:2px;background:var(--lime)}
+.phone-big{display:inline-block;margin-top:26px;font-weight:900;font-stretch:108%;color:var(--sand);
+  font-size:clamp(2.1rem,9.5vw,5.2rem);line-height:1;letter-spacing:.01em;white-space:nowrap;
+  transition:color .3s;padding:8px 4px}
+.phone-big:hover{color:var(--lime)}
+.contact-meta{margin-top:18px;color:var(--muted);display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:center;font-size:1rem}
+.contact-meta b{color:var(--sand)}
+.contact-ctas{margin-top:34px;display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+
+/* Footer */
+footer{border-top:1px solid var(--line);padding:44px 0 calc(40px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+@media(min-width:861px){footer{padding-bottom:44px}}
+.footer-in{display:flex;flex-wrap:wrap;gap:22px;justify-content:space-between;align-items:flex-start}
+footer .wordmark{font-size:1.5rem}
+footer p{color:var(--muted);font-size:.9rem;max-width:52ch;margin-top:8px}
+.footer-links{display:flex;flex-wrap:wrap;gap:6px}
+.footer-links a{padding:10px 14px;min-height:44px;display:inline-flex;align-items:center;border-radius:999px;
+  font-weight:600;color:var(--muted);transition:color .25s,background .25s}
+.footer-links a:hover{color:var(--sand);background:rgba(239,227,200,.07)}
+
+/* Mobile action bar */
+.action-bar{position:fixed;left:0;right:0;bottom:0;z-index:115;display:grid;grid-template-columns:1fr 1fr;gap:10px;
+  padding:10px 14px calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  background:rgba(4,43,39,.92);backdrop-filter:blur(14px);border-top:1px solid var(--line)}
+.action-bar a{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:52px;
+  border-radius:14px;font-weight:800;font-size:1rem}
+.action-bar a svg{width:19px;height:19px}
+.action-bar .ab-call{background:var(--lime);color:var(--lime-ink)}
+.action-bar .ab-map{border:1px solid rgba(239,227,200,.35);color:var(--sand)}
+@media(min-width:861px){.action-bar{display:none}}
+
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}
+  .rv{opacity:1;transform:none}
+  .hero-car .car-body{stroke-dashoffset:0}
+  #preload .pl-word span{transform:none}
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#conteudo">Saltar para o conteúdo</a>
+
+<!-- Emblema ilustrativo criado para esta proposta: V-estrada com linha central e anel de rasto -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="visecar-emblem" viewBox="0 0 100 100">
+      <circle cx="50" cy="50" r="47" fill="#063F3A" stroke="#EFE3C8" stroke-width="3.5"/>
+      <circle cx="50" cy="50" r="40.5" fill="none" stroke="#C6F135" stroke-width="1.8" stroke-dasharray="3.5 5" opacity=".9"/>
+      <path d="M27 27 L50 73 L73 27" fill="none" stroke="#C6F135" stroke-width="15" stroke-linecap="square" stroke-linejoin="miter"/>
+      <path d="M27 27 L50 73 L73 27" fill="none" stroke="#063F3A" stroke-width="5" stroke-dasharray="7 6"/>
+    </symbol>
+  </defs>
+</svg>
+
+<div id="preload" role="status" aria-label="A carregar">
+  <svg class="pl-emblem" aria-hidden="true"><use href="#visecar-emblem"/></svg>
+  <div class="pl-word" aria-hidden="true"><span>V</span><span>I</span><span>S</span><span>E</span><span>C</span><span>A</span><span>R</span><span class="dot">.</span></div>
+  <div class="pl-track" aria-hidden="true"><div class="pl-bar"></div></div>
+  <p class="pl-sub">Oficina automóvel · Viseu</p>
+  <button type="button" id="preloadSkip">Entrar</button>
+</div>
+
+<header id="siteHeader">
+  <div class="wrap header-in">
+    <a class="wordmark" href="#inicio" aria-label="Visecar — início"><svg class="emblem" aria-hidden="true"><use href="#visecar-emblem"/></svg><span>VISECAR<i>.</i></span></a>
+    <nav class="main" aria-label="Navegação principal">
+      <a href="#oficina">A oficina</a>
+      <a href="#servicos">Serviços</a>
+      <a href="#avaliacoes">Avaliações</a>
+      <a href="#contactos">Contactos</a>
+    </nav>
+    <a class="header-cta" href="tel:+351232440238">
+      <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+      232 440 238
+    </a>
+    <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="mobileMenu" aria-label="Abrir menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+  <nav aria-label="Menu móvel">
+    <a class="mm-link" href="#oficina">A oficina <small>01</small></a>
+    <a class="mm-link" href="#servicos">Serviços <small>02</small></a>
+    <a class="mm-link" href="#avaliacoes">Avaliações <small>03</small></a>
+    <a class="mm-link" href="#contactos">Contactos <small>04</small></a>
+  </nav>
+  <a class="mm-call" href="tel:+351232440238">Ligar · 232 440 238</a>
+</div>
+
+<main id="conteudo">
+  <!-- HERO -->
+  <div class="hero" id="inicio">
+    <div class="hero-grid-bg" aria-hidden="true"></div>
+    <div class="hero-meta" aria-hidden="true">
+      <span>40.6648° N · 7.8943° W</span>
+      <span>São João da Carreira · Viseu</span>
+    </div>
+    <div class="hero-in">
+      <svg class="emblem hero-emblem rv" aria-hidden="true"><use href="#visecar-emblem"/></svg>
+      <p class="hero-eyebrow rv"><b aria-hidden="true"></b> Oficina de reparações automóveis · Viseu</p>
+      <h1 class="hero-name rv rv-d1">VISE<span class="accent">CAR</span></h1>
+      <p class="hero-sub rv rv-d2"><strong>Manutenção e reparação mecânica</strong> na Rua das Costeiras, em Viseu. Ligue antes de se deslocar e confirme o trabalho que o seu carro precisa.</p>
+      <div class="hero-ctas rv rv-d3">
+        <a class="btn btn-lime" href="tel:+351232440238">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          Ligar 232 440 238
+        </a>
+        <a class="btn btn-ghost" href="https://www.google.com/maps/search/?api=1&amp;query=Visecar%20R.%20das%20Costeiras%20C%2C%203500-012%20Viseu" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+          Como chegar
+        </a>
+      </div>
+      <p class="hero-rating rv rv-d3">
+        <span class="stars" role="img" aria-label="Avaliação de 4,6 em 5">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 5.9 6.5.95-4.7 4.58 1.11 6.47L12 17.35l-5.81 3.05L7.3 13.93 2.6 9.35l6.5-.95z"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 5.9 6.5.95-4.7 4.58 1.11 6.47L12 17.35l-5.81 3.05L7.3 13.93 2.6 9.35l6.5-.95z"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 5.9 6.5.95-4.7 4.58 1.11 6.47L12 17.35l-5.81 3.05L7.3 13.93 2.6 9.35l6.5-.95z"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 5.9 6.5.95-4.7 4.58 1.11 6.47L12 17.35l-5.81 3.05L7.3 13.93 2.6 9.35l6.5-.95z"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor" opacity=".45" aria-hidden="true"><path d="M12 2.5l2.9 5.9 6.5.95-4.7 4.58 1.11 6.47L12 17.35l-5.81 3.05L7.3 13.93 2.6 9.35l6.5-.95z"/></svg>
+        </span>
+        <span><b>4,6</b> · 39 críticas públicas</span>
+      </p>
+    </div>
+
+    <div class="hero-car" aria-hidden="true">
+      <svg viewBox="0 0 980 300" fill="none" role="presentation">
+        <defs>
+          <linearGradient id="carGrad" x1="0" y1="0" x2="980" y2="0" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#EFE3C8"/><stop offset=".55" stop-color="#C6F135"/><stop offset="1" stop-color="#EFE3C8"/>
+          </linearGradient>
+        </defs>
+        <path class="car-body" d="M58 218 C70 196 96 186 150 180 L238 172 C282 118 338 88 430 84 L560 84 C640 86 696 116 748 158 L856 176 C906 184 930 198 934 216 C936 230 926 238 906 238 L852 238 A62 62 0 0 0 728 238 L330 238 A62 62 0 0 0 206 238 L84 238 C64 238 52 230 58 218 Z"
+          stroke="url(#carGrad)" stroke-width="4" stroke-linejoin="round"/>
+        <path d="M286 164 C322 122 368 104 434 102 L470 102 L470 164 Z M492 102 L556 102 C618 104 664 126 706 164 L492 164 Z"
+          stroke="rgba(239,227,200,.55)" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M150 196 L856 196" stroke="rgba(198,241,53,.5)" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="268" cy="238" r="44" stroke="#EFE3C8" stroke-width="4"/>
+        <circle cx="268" cy="238" r="17" stroke="#C6F135" stroke-width="4"/>
+        <circle cx="790" cy="238" r="44" stroke="#EFE3C8" stroke-width="4"/>
+        <circle cx="790" cy="238" r="17" stroke="#C6F135" stroke-width="4"/>
+        <path d="M268 194v88M224 238h88M790 194v88M746 238h88" stroke="rgba(239,227,200,.35)" stroke-width="3"/>
+        <g class="road-dash" stroke="#C6F135" stroke-width="5" stroke-linecap="round" opacity=".8">
+          <path d="M-40 292h34M16 292h34M72 292h34M128 292h34M184 292h34M240 292h34M296 292h34M352 292h34M408 292h34M464 292h34M520 292h34M576 292h34M632 292h34M688 292h34M744 292h34M800 292h34M856 292h34M912 292h34M968 292h34M1024 292h34"/>
+        </g>
+      </svg>
+    </div>
+
+    <div class="hero-arc">
+      <svg viewBox="0 0 1440 190" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 190 L0 120 C360 30 1080 30 1440 120 L1440 190 Z" fill="#EFE3C8"/>
+        <path d="M0 120 C360 30 1080 30 1440 120" fill="none" stroke="#C6F135" stroke-width="7" stroke-dasharray="30 20"/>
+      </svg>
+      <div class="arc-stats">
+        <div class="arc-stat"><p class="num">01</p><p class="val">1978</p><p class="lab">ano de constituição da empresa</p></div>
+        <div class="arc-stat"><p class="num">02</p><p class="val">4,6 / 5</p><p class="lab">39 críticas públicas</p></div>
+        <div class="arc-stat"><p class="num">03</p><p class="val">Seg–Sex</p><p class="lab">09:00–13:00 · 14:00–18:00</p></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="marquee" id="marquee" aria-hidden="true">
+    <div class="marquee-track" id="marqueeTrack">
+      <span>Manutenção automóvel</span><span>Reparação mecânica</span><span>Mecânica geral</span><span>Rua das Costeiras · Viseu</span>
+      <span>Manutenção automóvel</span><span>Reparação mecânica</span><span>Mecânica geral</span><span>Rua das Costeiras · Viseu</span>
+    </div>
+  </div>
+
+  <!-- A OFICINA -->
+  <section id="oficina">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <div>
+          <p class="kicker">01 · A oficina</p>
+          <h2>Uma oficina de bairro,<br>com <em>história em Viseu.</em></h2>
+        </div>
+        <p>A Visecar — Oficina de Reparações Automóveis, Lda está na Rua das Costeiras, na zona de São João da Carreira. Sem montra digital até hoje: o trabalho fala por si, e quem lá vai, volta.</p>
+      </div>
+
+      <div class="oficina-grid">
+        <div class="oficina-copy rv">
+          <p class="statement">«Trabalho com eficiência, honestidade e segurança. <em>Simpatia na receção.</em>»</p>
+          <p>É assim que um cliente resume a Visecar numa crítica pública. A empresa foi constituída em 1978 e dedica-se à manutenção e reparação de veículos automóveis — mecânica geral, feita por quem conhece os clientes pelo nome.</p>
+          <p>Se o seu carro precisa de atenção, o caminho é simples: ligue, descreva o que se passa e confirme se a oficina pode receber o carro e fazer o trabalho pretendido.</p>
+          <div class="fact-row">
+            <div class="fact"><p class="fv"><span data-count="1978">1978</span></p><p class="fl">Constituição da empresa</p></div>
+            <div class="fact"><p class="fv">4,6<small> /5</small></p><p class="fl">Avaliação pública</p></div>
+            <div class="fact"><p class="fv"><span data-count="39">39</span></p><p class="fl">Críticas de clientes</p></div>
+          </div>
+        </div>
+
+        <aside class="panel rv rv-d1" aria-label="Horário de funcionamento">
+          <h3>Horário da oficina</h3>
+          <table class="hours" id="hoursTable">
+            <tr data-day="1"><td>Segunda-feira</td><td>09:00–13:00 · 14:00–18:00</td></tr>
+            <tr data-day="2"><td>Terça-feira</td><td>09:00–13:00 · 14:00–18:00</td></tr>
+            <tr data-day="3"><td>Quarta-feira</td><td>09:00–13:00 · 14:00–18:00</td></tr>
+            <tr data-day="4"><td>Quinta-feira</td><td>09:00–13:00 · 14:00–18:00</td></tr>
+            <tr data-day="5"><td>Sexta-feira</td><td>09:00–13:00 · 14:00–18:00</td></tr>
+            <tr class="closed" data-day="6"><td>Sábado</td><td>Encerrado</td></tr>
+            <tr class="closed" data-day="0"><td>Domingo</td><td>Encerrado</td></tr>
+          </table>
+          <p class="note">Horário de fontes públicas. <b>Confirme por telefone</b> antes de se deslocar — <a href="tel:+351232440238" style="text-decoration:underline;text-underline-offset:3px">232 440 238</a>.</p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVIÇOS -->
+  <section class="servicos" id="servicos">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <div>
+          <p class="kicker">02 · Serviços</p>
+          <h2>Manutenção e reparação,<br><em>sem complicações.</em></h2>
+        </div>
+        <p>A atividade da Visecar é a manutenção e reparação de veículos automóveis. Para um trabalho específico, ligue e confirme diretamente com a oficina.</p>
+      </div>
+
+      <div class="scope-grid">
+        <article class="scope rv">
+          <div class="icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 6L3 18v3h3l5.7-5.7a4.5 4.5 0 0 0 6-6L14 13l-3-3 3.7-3.7z"/></svg>
+          </div>
+          <h3>Manutenção automóvel</h3>
+          <p>Manutenção mecânica do seu automóvel para o manter a circular com segurança no dia a dia. Ligue, explique o que precisa e combine a melhor altura para deixar o carro.</p>
+        </article>
+        <article class="scope rv rv-d1">
+          <div class="icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06A1.7 1.7 0 0 0 15 19.4a1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09A1.7 1.7 0 0 0 9 19.4a1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.6 9a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.51 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.7 1.7 0 0 0 19.4 9c.24.6.86 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.51 1z"/></svg>
+          </div>
+          <h3>Reparação mecânica</h3>
+          <p>Reparação mecânica de automóveis, com o atendimento próximo que os clientes destacam nas críticas: prazo combinado e trabalho entregue como prometido.</p>
+        </article>
+      </div>
+
+      <div class="steps">
+        <article class="step rv"><span class="big-n" aria-hidden="true">1</span>
+          <p class="n">PASSO 01</p><h3>Ligue e descreva</h3>
+          <p>Telefone para o 232 440 238 e explique o que o carro precisa — um ruído, uma avaria, uma manutenção em atraso.</p>
+        </article>
+        <article class="step rv rv-d1"><span class="big-n" aria-hidden="true">2</span>
+          <p class="n">PASSO 02</p><h3>Confirme o trabalho</h3>
+          <p>Confirme se a oficina faz o trabalho pretendido e combine o dia e a hora para deixar o automóvel.</p>
+        </article>
+        <article class="step rv rv-d2"><span class="big-n" aria-hidden="true">3</span>
+          <p class="n">PASSO 03</p><h3>Traga o carro</h3>
+          <p>Rua das Costeiras C, 3500-012 Viseu. Use o botão «Como chegar» e venha ter connosco.</p>
+        </article>
+      </div>
+
+      <div class="cta-row rv">
+        <a class="btn btn-dark" href="tel:+351232440238">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          Ligar para a oficina
+        </a>
+        <p>Segunda a sexta, 09:00–13:00 e 14:00–18:00.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- AVALIAÇÕES -->
+  <section id="avaliacoes">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <div>
+          <p class="kicker">03 · Avaliações</p>
+          <h2>Quem lá vai,<br><em>recomenda.</em></h2>
+        </div>
+        <p>Críticas públicas de clientes da oficina, recolhidas em diretórios e na ficha pública do negócio.</p>
+      </div>
+
+      <div class="rating-grid">
+        <div class="rating-card rv">
+          <p class="rating-big">4,6<small> / 5</small></p>
+          <span class="stars" role="img" aria-label="Avaliação de 4,6 em 5">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 5.9 6.5.95-4.7 4.58 1.11 6.47L12 17.35l-5.81 3.05L7.3 13.93 2.6 9.35l6.5-.95z"/></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 5.9 6.5.95-4.7 4.58 1.11 6.47L12 17.35l-5.81 3.05L7.3 13.93 2.6 9.35l6.5-.95z"/></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 5.9 6.5.95-4.7 4.58 1.11 6.47L12 17.35l-5.81 3.05L7.3 13.93 2.6 9.35l6.5-.95z"/></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 5.9 6.5.95-4.7 4.58 1.11 6.47L12 17.35l-5.81 3.05L7.3 13.93 2.6 9.35l6.5-.95z"/></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor" opacity=".45" aria-hidden="true"><path d="M12 2.5l2.9 5.9 6.5.95-4.7 4.58 1.11 6.47L12 17.35l-5.81 3.05L7.3 13.93 2.6 9.35l6.5-.95z"/></svg>
+          </span>
+          <p><b>39 críticas públicas</b> de clientes. Eficiência, honestidade e simpatia são as palavras que mais se repetem.</p>
+        </div>
+
+        <div class="quotes">
+          <figure class="quote rv">
+            <span class="stars" role="img" aria-label="5 em 5"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 5.9 6.5.95-4.7 4.58 1.11 6.47L12 17.35l-5.81 3.05L7.3 13.93 2.6 9.35l6.5-.95z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 5.9 6.5.95-4.7 4.58 1.11 6.47L12 17.35l-5.81 3.05L7.3 13.93 2.6 9.35l6.5-.95z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 5.9 6.5.95-4.7 4.58 1.11 6.47L12 17.35l-5.81 3.05L7.3 13.93 2.6 9.35l6.5-.95z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 5.9 6.5.95-4.7 4.58 1.11 6.47L12 17.35l-5.81 3.05L7.3 13.93 2.6 9.35l6.5-.95z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 5.9 6.5.95-4.7 4.58 1.11 6.47L12 17.35l-5.81 3.05L7.3 13.93 2.6 9.35l6.5-.95z"/></svg></span>
+            <blockquote>«Trabalho com eficiência, honestidade e segurança. Simpatia na receção. Oficina a visitar para trabalhos de manutenção e de reparação.»</blockquote>
+            <figcaption><b>Acácio A.</b> · crítica pública, 2021</figcaption>
+          </figure>
+          <figure class="quote rv rv-d1">
+            <span class="stars" role="img" aria-label="5 em 5"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 5.9 6.5.95-4.7 4.58 1.11 6.47L12 17.35l-5.81 3.05L7.3 13.93 2.6 9.35l6.5-.95z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 5.9 6.5.95-4.7 4.58 1.11 6.47L12 17.35l-5.81 3.05L7.3 13.93 2.6 9.35l6.5-.95z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 5.9 6.5.95-4.7 4.58 1.11 6.47L12 17.35l-5.81 3.05L7.3 13.93 2.6 9.35l6.5-.95z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 5.9 6.5.95-4.7 4.58 1.11 6.47L12 17.35l-5.81 3.05L7.3 13.93 2.6 9.35l6.5-.95z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 5.9 6.5.95-4.7 4.58 1.11 6.47L12 17.35l-5.81 3.05L7.3 13.93 2.6 9.35l6.5-.95z"/></svg></span>
+            <blockquote>«Precisei de reparo no meu ligeiro, o serviço ficou bom, a entrega na data combinada e com preço razoável.»</blockquote>
+            <figcaption><b>Elias E.</b> · crítica pública, 2023</figcaption>
+          </figure>
+          <figure class="quote rv">
+            <span class="stars" role="img" aria-label="5 em 5"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 5.9 6.5.95-4.7 4.58 1.11 6.47L12 17.35l-5.81 3.05L7.3 13.93 2.6 9.35l6.5-.95z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 5.9 6.5.95-4.7 4.58 1.11 6.47L12 17.35l-5.81 3.05L7.3 13.93 2.6 9.35l6.5-.95z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 5.9 6.5.95-4.7 4.58 1.11 6.47L12 17.35l-5.81 3.05L7.3 13.93 2.6 9.35l6.5-.95z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 5.9 6.5.95-4.7 4.58 1.11 6.47L12 17.35l-5.81 3.05L7.3 13.93 2.6 9.35l6.5-.95z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 5.9 6.5.95-4.7 4.58 1.11 6.47L12 17.35l-5.81 3.05L7.3 13.93 2.6 9.35l6.5-.95z"/></svg></span>
+            <blockquote>«Excelentes profissionais. Ambiente amigável e familiar. Sempre prontos a ajudar.»</blockquote>
+            <figcaption><b>Eduardo I.</b> · crítica pública, 2019</figcaption>
+          </figure>
+          <figure class="quote rv rv-d1">
+            <span class="stars" role="img" aria-label="4 em 5"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 5.9 6.5.95-4.7 4.58 1.11 6.47L12 17.35l-5.81 3.05L7.3 13.93 2.6 9.35l6.5-.95z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 5.9 6.5.95-4.7 4.58 1.11 6.47L12 17.35l-5.81 3.05L7.3 13.93 2.6 9.35l6.5-.95z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 5.9 6.5.95-4.7 4.58 1.11 6.47L12 17.35l-5.81 3.05L7.3 13.93 2.6 9.35l6.5-.95z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 5.9 6.5.95-4.7 4.58 1.11 6.47L12 17.35l-5.81 3.05L7.3 13.93 2.6 9.35l6.5-.95z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" opacity=".35" aria-hidden="true"><path d="M12 2.5l2.9 5.9 6.5.95-4.7 4.58 1.11 6.47L12 17.35l-5.81 3.05L7.3 13.93 2.6 9.35l6.5-.95z"/></svg></span>
+            <blockquote>«Atendimento sob marcação. Cumpriram com o prazo para efetuar a reparação. Oficina de confiança.»</blockquote>
+            <figcaption><b>Arnaldo O.</b> · crítica pública, 2017</figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACTOS -->
+  <section class="contactos" id="contactos">
+    <div class="wrap">
+      <div class="contact-panel rv">
+        <p class="kicker">04 · Contactos</p>
+        <h2>O seu carro precisa<br>de <em>atenção?</em></h2>
+        <a class="phone-big" href="tel:+351232440238" aria-label="Ligar para a Visecar: 232 440 238">232 440 238</a>
+        <div class="contact-meta">
+          <span><b>Morada</b> · R. das Costeiras C, 3500-012 Viseu</span>
+          <span><b>Horário</b> · Seg–Sex 09:00–13:00 · 14:00–18:00</span>
+        </div>
+        <div class="contact-ctas">
+          <a class="btn btn-lime" href="tel:+351232440238">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            Ligar agora
+          </a>
+          <a class="btn btn-ghost" href="https://www.google.com/maps/search/?api=1&amp;query=Visecar%20R.%20das%20Costeiras%20C%2C%203500-012%20Viseu" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+            Como chegar
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap footer-in">
+    <div>
+      <div class="footer-brand"><svg class="emblem" aria-hidden="true"><use href="#visecar-emblem"/></svg><a class="wordmark" href="#inicio">VISECAR<i>.</i></a></div>
+      <p>Visecar — Oficina de Reparações Automóveis, Lda · R. das Costeiras C, 3500-012 Viseu · 232 440 238</p>
+      <p>Proposta de website com dados de fontes públicas recolhidos em dezembro de 2026: morada, telefone, avaliação e horário da ficha pública do negócio e do <a href="https://olaviseu.pt/local/visecar-oficina-de-reparacoes-automoveis/" target="_blank" rel="noopener" style="text-decoration:underline;text-underline-offset:3px">OlaViseu</a>; ano de constituição (1978) do registo empresarial no <a href="https://empresadb.pt/empresa/visecar-oficina-de-reparacoes-de-automoveis-lda-500772380" target="_blank" rel="noopener" style="text-decoration:underline;text-underline-offset:3px">EmpresaDB</a>. Horários e condições devem ser confirmados com a oficina. Não foi encontrado logótipo público verificável da oficina; o emblema «V» desta proposta é ilustrativo e não é apresentado como marca oficial.</p>
+    </div>
+    <nav class="footer-links" aria-label="Ligações do rodapé">
+      <a href="#oficina">A oficina</a>
+      <a href="#servicos">Serviços</a>
+      <a href="#avaliacoes">Avaliações</a>
+      <a href="tel:+351232440238">Ligar</a>
+      <a href="https://www.google.com/maps/search/?api=1&amp;query=Visecar%20R.%20das%20Costeiras%20C%2C%203500-012%20Viseu" target="_blank" rel="noopener">Como chegar</a>
+    </nav>
+  </div>
+</footer>
+
+<div class="action-bar" role="navigation" aria-label="Ações rápidas">
+  <a class="ab-call" href="tel:+351232440238">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+    Ligar
+  </a>
+  <a class="ab-map" href="https://www.google.com/maps/search/?api=1&amp;query=Visecar%20R.%20das%20Costeiras%20C%2C%203500-012%20Viseu" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+    Como chegar
+  </a>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* Preload: curto, saltável, com timeout */
+  var preload = document.getElementById("preload");
+  var done = false;
+  function finishPreload(){
+    if(done) return; done = true;
+    preload.classList.add("done");
+    document.body.classList.add("loaded");
+    setTimeout(function(){ if(preload.parentNode) preload.parentNode.removeChild(preload); }, 700);
+    revealVisible();
+  }
+  document.getElementById("preloadSkip").addEventListener("click", finishPreload);
+  preload.addEventListener("click", function(e){ if(e.target === preload) finishPreload(); });
+  if(reduced){ finishPreload(); }
+  else { setTimeout(finishPreload, 1450); }
+  setTimeout(finishPreload, 3000); /* timeout de segurança */
+
+  /* Header */
+  var header = document.getElementById("siteHeader");
+  function onScroll(){ header.classList.toggle("scrolled", window.scrollY > 24); }
+  window.addEventListener("scroll", onScroll, {passive:true}); onScroll();
+
+  /* Menu móvel */
+  var burger = document.getElementById("burger");
+  var menu = document.getElementById("mobileMenu");
+  function setMenu(open){
+    burger.setAttribute("aria-expanded", String(open));
+    burger.setAttribute("aria-label", open ? "Fechar menu" : "Abrir menu");
+    menu.classList.toggle("open", open);
+    menu.setAttribute("aria-hidden", String(!open));
+    document.body.style.overflow = open ? "hidden" : "";
+    if(open){ var first = menu.querySelector("a"); if(first) first.focus(); }
+  }
+  burger.addEventListener("click", function(){
+    setMenu(burger.getAttribute("aria-expanded") !== "true");
+  });
+  menu.querySelectorAll("a").forEach(function(a){
+    a.addEventListener("click", function(){ setMenu(false); });
+  });
+  document.addEventListener("keydown", function(e){
+    if(e.key === "Escape" && menu.classList.contains("open")){ setMenu(false); burger.focus(); }
+  });
+
+  /* Reveal on scroll */
+  var revealEls = document.querySelectorAll(".rv");
+  var io = null;
+  function showEl(el){ el.classList.remove("pre"); el.classList.add("in"); }
+  if("IntersectionObserver" in window && !reduced){
+    io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){ showEl(en.target); io.unobserve(en.target); }
+      });
+    }, {threshold:.08, rootMargin:"0px 0px -4% 0px"});
+    revealEls.forEach(function(el){
+      var r = el.getBoundingClientRect();
+      var hasControl = !!el.querySelector("a,button");
+      if(!hasControl && r.top > window.innerHeight * .94){ el.classList.add("pre"); io.observe(el); }
+      else { el.classList.add("in"); }
+    });
+    /* fallback: nada fica escondido para sempre */
+    setTimeout(function(){ revealEls.forEach(showEl); }, 6000);
+  } else {
+    revealEls.forEach(function(el){ el.classList.add("in"); });
+  }
+  function revealVisible(){
+    document.querySelectorAll(".hero .rv").forEach(showEl);
+  }
+
+  /* Marquee: pausa fora do ecrã */
+  var marquee = document.getElementById("marquee");
+  if("IntersectionObserver" in window){
+    new IntersectionObserver(function(entries){
+      entries.forEach(function(en){ marquee.classList.toggle("paused", !en.isIntersecting); });
+    }).observe(marquee);
+  }
+  document.addEventListener("visibilitychange", function(){
+    marquee.classList.toggle("paused", document.hidden);
+  });
+
+  /* Parallax suave do carro no hero (pausa fora do ecrã) */
+  var car = document.querySelector(".hero-car");
+  var hero = document.querySelector(".hero");
+  if(car && hero && !reduced && window.matchMedia("(pointer:fine)").matches){
+    var ticking = false;
+    hero.addEventListener("pointermove", function(e){
+      if(ticking) return; ticking = true;
+      requestAnimationFrame(function(){
+        var r = hero.getBoundingClientRect();
+        var x = (e.clientX - r.left) / r.width - .5;
+        var y = (e.clientY - r.top) / r.height - .5;
+        car.style.transform = "translate(" + (x*14) + "px," + (y*8) + "px)";
+        ticking = false;
+      });
+    });
+    hero.addEventListener("pointerleave", function(){ car.style.transform = ""; });
+    car.style.transition = "transform .6s cubic-bezier(.22,1,.36,1)";
+  }
+
+  /* Dia atual no horário */
+  var today = new Date().getDay();
+  document.querySelectorAll("#hoursTable tr").forEach(function(tr){
+    if(Number(tr.getAttribute("data-day")) === today) tr.classList.add("today");
+  });
+})();
+</script>
+</body>
+</html>
