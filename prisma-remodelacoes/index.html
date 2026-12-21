@@ -1,0 +1,468 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="description" content="PRISMA Remodelações — construção e remodelação em Viseu. Pladur, canalização, cerâmica, pintura e limpeza de fachada e telhado. Ligue 965 097 562.">
+<link rel="icon" href="data:,">
+<title>PRISMA Remodelações — Viseu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=Archivo+Expanded:wght@700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0b1f2a; --slate:#334155; --muted:#475569; --bg:#f4f7f7; --card:#ffffff;
+  --teal:#0f766e; --teal-dark:#115e59; --teal-bright:#2dd4bf; --line:#dbe6e4;
+  --wa:#128c4a; --orange:#ea580c; --radius:18px;
+  --pad:clamp(20px,5vw,72px);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+html,body{overflow-x:clip}
+body{margin:0;font-family:"Archivo",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased;padding-bottom:calc(64px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+@media(min-width:861px){body{padding-bottom:0}}
+img{max-width:100%;display:block}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--teal);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:var(--pad)}
+
+/* ---------- Preload ---------- */
+#preload{position:fixed;inset:0;z-index:200;background:var(--ink);display:grid;place-items:center;transition:opacity .45s ease,visibility .45s}
+#preload.done{opacity:0;visibility:hidden;pointer-events:none}
+.pre-inner{text-align:center;color:#fff;padding:24px}
+.pre-prism{width:74px;height:66px;margin:0 auto 18px}
+.pre-prism polygon{transform-origin:50% 60%;animation:prePulse 1s ease-in-out infinite alternate}
+.pre-prism .p2{animation-delay:.15s}.pre-prism .p3{animation-delay:.3s}
+@keyframes prePulse{from{opacity:.45}to{opacity:1}}
+.pre-name{font-weight:900;letter-spacing:.34em;font-size:15px;text-indent:.34em}
+.pre-sub{font-size:11px;letter-spacing:.42em;text-indent:.42em;color:#9fd8d2;margin-top:6px;text-transform:uppercase}
+.pre-bar{width:150px;height:3px;background:rgba(255,255,255,.18);border-radius:99px;margin:22px auto 0;overflow:hidden}
+.pre-bar i{display:block;height:100%;width:40%;background:var(--teal-bright);border-radius:99px;animation:preBar 1s ease-in-out infinite}
+@keyframes preBar{0%{transform:translateX(-110%)}100%{transform:translateX(390%)}}
+#preload button{margin-top:20px;background:none;border:1px solid rgba(255,255,255,.4);color:#fff;border-radius:99px;padding:10px 22px;min-height:44px;font:inherit;font-size:13px;cursor:pointer}
+
+/* ---------- Header ---------- */
+header{position:fixed;top:0;left:0;right:0;z-index:100;transition:background .3s,box-shadow .3s}
+header.scrolled{background:rgba(244,247,247,.92);backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px var(--pad);max-width:1400px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none;font-weight:900;letter-spacing:.14em;font-size:16px;color:#fff;transition:color .3s;min-height:44px}
+.brand small{display:block;font-weight:600;letter-spacing:.34em;font-size:9px;color:#9fd8d2}
+header.scrolled .brand{color:var(--ink)}
+header.scrolled .brand small{color:var(--teal)}
+.brand svg{width:34px;height:30px;flex:none}
+.nav-links{display:flex;gap:6px;align-items:center}
+.nav-links a{text-decoration:none;font-weight:600;font-size:14.5px;padding:11px 14px;border-radius:99px;color:#e6f2f1;transition:.25s;min-height:44px;display:inline-flex;align-items:center}
+header.scrolled .nav-links a{color:var(--slate)}
+.nav-links a:hover{background:rgba(45,212,191,.18);color:#fff}
+header.scrolled .nav-links a:hover{color:var(--teal-dark)}
+.nav-cta{background:var(--teal)!important;color:#fff!important}
+.nav-cta:hover{background:var(--teal-dark)!important}
+#menuBtn{display:none;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.35);color:#fff;width:46px;height:46px;border-radius:12px;cursor:pointer;align-items:center;justify-content:center}
+header.scrolled #menuBtn{color:var(--ink);border-color:var(--line);background:#fff}
+@media(max-width:860px){
+  #menuBtn{display:inline-flex}
+  .nav-links{display:none;position:absolute;top:calc(100% + 6px);left:14px;right:14px;flex-direction:column;align-items:stretch;background:#fff;border:1px solid var(--line);border-radius:16px;padding:10px;box-shadow:0 24px 50px rgba(11,31,42,.22)}
+  .nav-links.open{display:flex}
+  .nav-links a{color:var(--ink);justify-content:center;font-size:16px;padding:13px}
+  .nav-links a:hover{color:var(--teal-dark)}
+}
+
+/* ---------- Hero ---------- */
+.hero{position:relative;min-height:100svh;min-height:100dvh;display:flex;flex-direction:column;justify-content:flex-end;color:#fff;background:radial-gradient(1100px 620px at 85% -10%,#155e63 0%,transparent 55%),radial-gradient(800px 520px at -10% 110%,#0d4a4a 0%,transparent 55%),linear-gradient(160deg,#0d2b38 0%,var(--ink) 55%,#08161f 100%);overflow:hidden}
+.hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:72px 72px;mask-image:radial-gradient(80% 70% at 50% 40%,#000 30%,transparent 100%)}
+.prism-stage{position:absolute;right:clamp(-70px,4vw,90px);top:50%;transform:translateY(-56%);width:min(46vw,560px);pointer-events:none}
+.prism-stage svg{width:100%;height:auto;overflow:visible}
+.beam{opacity:.85}
+.hero.playing .beam{animation:beamFlow 5.5s ease-in-out infinite alternate}
+.hero.playing .beam.b2{animation-delay:.7s}.hero.playing .beam.b3{animation-delay:1.4s}
+@keyframes beamFlow{from{opacity:.35}to{opacity:.95}}
+.hero.playing .prism-float{animation:floaty 7s ease-in-out infinite alternate}
+@keyframes floaty{from{transform:translateY(-7px)}to{transform:translateY(9px)}}
+.hero-inner{position:relative;z-index:2;width:100%;max-width:1400px;margin:0 auto;padding:104px var(--pad) 0;flex:1;display:flex;flex-direction:column;justify-content:center}
+.hero-tag{display:inline-flex;align-items:center;gap:9px;border:1px solid rgba(159,216,210,.45);color:#c9efec;border-radius:99px;padding:8px 16px;font-size:12.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;background:rgba(15,118,110,.22)}
+.hero-tag i{width:8px;height:8px;border-radius:50%;background:var(--orange);flex:none}
+h1{margin:22px 0 0;line-height:.92;font-weight:900;text-transform:uppercase}
+h1 .l1{display:block;font-size:clamp(54px,13.5vw,158px);letter-spacing:.005em}
+h1 .l2{display:block;font-size:clamp(22px,5.4vw,62px);letter-spacing:.30em;color:transparent;-webkit-text-stroke:1.6px #9fd8d2;margin-top:10px}
+@supports not (-webkit-text-stroke:1px #000){h1 .l2{color:#9fd8d2}}
+.hero p.lead{max-width:560px;font-size:clamp(16.5px,2.2vw,20px);color:#d7e8e7;margin:26px 0 0}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:13px;margin-top:32px}
+.btn{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;font-size:16px;padding:15px 26px;border-radius:99px;min-height:52px;transition:transform .22s,background .22s,box-shadow .22s}
+.btn svg{width:20px;height:20px;flex:none}
+.btn-wa{background:var(--wa);color:#fff;box-shadow:0 14px 34px rgba(18,140,74,.4)}
+.btn-wa:hover{background:#0e7a3f;transform:translateY(-2px)}
+.btn-ghost{border:1.5px solid rgba(255,255,255,.5);color:#fff;background:rgba(255,255,255,.06)}
+.btn-ghost:hover{background:rgba(255,255,255,.14);transform:translateY(-2px)}
+.btn-teal{background:var(--teal);color:#fff}
+.btn-teal:hover{background:var(--teal-dark);transform:translateY(-2px)}
+.hero-meta{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:26px;color:#b9d6d4;font-size:14.5px;font-weight:600}
+.hero-meta span{display:inline-flex;gap:8px;align-items:center}
+.hero-meta svg{width:17px;height:17px;color:var(--teal-bright)}
+/* numbered highlights arc strip */
+.highlights{position:relative;z-index:2;margin-top:clamp(28px,4.5vh,52px);border-top:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.045);backdrop-filter:blur(8px)}
+.highlights .row{max-width:1400px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr)}
+.hl{padding:19px var(--pad) 21px;border-left:1px solid rgba(255,255,255,.12)}
+.hl:first-child{border-left:none}
+.hl b{font-size:13px;letter-spacing:.3em;color:#fb923c}
+.hl h2{margin:8px 0 5px;font-size:clamp(17px,2vw,21px);font-weight:800}
+.hl p{margin:0;color:#c3d9d7;font-size:14.5px}
+@media(max-width:760px){
+  .prism-stage{width:78vw;right:-30vw;top:15%;transform:none;opacity:.55}
+  .highlights .row{grid-template-columns:1fr}
+  .hl{border-left:none;border-top:1px solid rgba(255,255,255,.12);padding:18px var(--pad)}
+  .hl:first-child{border-top:none}
+  .hero-inner{padding-top:104px}
+}
+
+/* ---------- Sections ---------- */
+section{padding:clamp(64px,9vw,116px) 0}
+.kicker{font-size:12.5px;font-weight:800;letter-spacing:.3em;text-transform:uppercase;color:#c2410c;margin:0 0 14px}
+h2.title{font-size:clamp(32px,5.2vw,56px);line-height:1.05;font-weight:900;margin:0;letter-spacing:-.01em}
+.sub{color:var(--muted);font-size:17px;max-width:640px;margin:18px 0 0}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s cubic-bezier(.22,.8,.3,1)}
+.reveal.in{opacity:1;transform:none}
+
+/* services */
+.svc-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:16px;margin-top:48px}
+.svc{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:28px;grid-column:span 2;position:relative;overflow:hidden;transition:transform .25s,box-shadow .25s,border-color .25s}
+.svc:nth-child(4),.svc:nth-child(5){grid-column:span 3}
+.svc:hover{transform:translateY(-4px);box-shadow:0 20px 44px rgba(11,31,42,.12);border-color:#bfe0db}
+.svc::after{content:"";position:absolute;right:-34px;top:-34px;width:96px;height:96px;background:linear-gradient(135deg,rgba(45,212,191,.28),rgba(15,118,110,.05));clip-path:polygon(50% 0,100% 100%,0 100%)}
+.svc .ico{width:52px;height:52px;border-radius:14px;background:#e6f4f2;color:var(--teal-dark);display:grid;place-items:center;margin-bottom:18px}
+.svc .ico svg{width:27px;height:27px}
+.svc h3{margin:0 0 8px;font-size:20px;font-weight:800}
+.svc p{margin:0;color:var(--muted);font-size:15px}
+.svc .num{position:absolute;top:22px;right:24px;font-weight:900;color:#d3e6e2;font-size:15px;letter-spacing:.15em}
+@media(max-width:900px){.svc,.svc:nth-child(4),.svc:nth-child(5){grid-column:span 3}}
+@media(max-width:600px){.svc,.svc:nth-child(4),.svc:nth-child(5){grid-column:span 6}}
+
+/* identity / logo panel */
+.identity{background:linear-gradient(155deg,#0d2b38,var(--ink) 60%,#08161f);color:#fff;position:relative;overflow:hidden}
+.identity .grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(32px,6vw,80px);align-items:center;position:relative;z-index:2}
+.identity .sub{color:#c3d9d7}
+.identity .kicker{color:var(--teal-bright)}
+.logo-card{background:#fff;border-radius:24px;padding:clamp(18px,3vw,34px);box-shadow:0 34px 80px rgba(0,0,0,.45);transform:rotate(1.2deg)}
+.logo-card img{border-radius:14px;width:100%}
+.logo-card figcaption{color:var(--muted);font-size:13px;margin-top:14px;text-align:center}
+.checks{list-style:none;margin:30px 0 0;padding:0;display:grid;gap:14px}
+.checks li{display:flex;gap:13px;align-items:flex-start;font-size:16px;color:#e2efee}
+.checks svg{width:23px;height:23px;flex:none;color:var(--teal-bright);margin-top:1px}
+@media(max-width:860px){.identity .grid{grid-template-columns:1fr}.logo-card{max-width:440px;margin:0 auto;width:100%}}
+
+/* process */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:48px;counter-reset:step}
+.step{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:28px 24px;position:relative}
+.step::before{counter-increment:step;content:"0" counter(step);font-size:44px;font-weight:900;color:transparent;-webkit-text-stroke:1.5px var(--teal);line-height:1;display:block;margin-bottom:16px}
+@supports not (-webkit-text-stroke:1px #000){.step::before{color:var(--teal)}}
+.step h3{margin:0 0 8px;font-size:18.5px;font-weight:800}
+.step p{margin:0;color:var(--muted);font-size:15px}
+@media(max-width:960px){.steps{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.steps{grid-template-columns:1fr}}
+
+/* contact */
+.contact-card{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:clamp(28px,5vw,54px);display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(28px,5vw,64px);box-shadow:0 26px 60px rgba(11,31,42,.08)}
+.c-rows{display:grid;gap:0;margin-top:8px}
+.c-row{display:flex;gap:16px;padding:18px 0;border-bottom:1px solid var(--line);align-items:flex-start}
+.c-row:last-child{border-bottom:none}
+.c-row .ico{width:46px;height:46px;flex:none;border-radius:13px;background:#e6f4f2;color:var(--teal-dark);display:grid;place-items:center}
+.c-row .ico svg{width:23px;height:23px}
+.c-row b{display:block;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--teal);margin-bottom:3px}
+.c-row a,.c-row span.v{font-size:17.5px;font-weight:700;text-decoration:none}
+.c-row a:hover{color:var(--teal-dark);text-decoration:underline}
+.c-row small{display:block;color:var(--muted);font-size:14px;margin-top:2px}
+.c-actions{display:flex;flex-direction:column;gap:13px;justify-content:center}
+.c-actions .btn{justify-content:center}
+.btn-outline{border:1.5px solid var(--teal);color:var(--teal-dark);background:#fff}
+.btn-outline:hover{background:#e6f4f2;transform:translateY(-2px)}
+@media(max-width:860px){.contact-card{grid-template-columns:1fr}}
+
+footer{background:var(--ink);color:#a9c6c3;padding:44px 0 calc(44px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+footer .row{display:flex;flex-wrap:wrap;gap:18px 40px;justify-content:space-between;align-items:center}
+footer .fbrand{color:#fff;font-weight:900;letter-spacing:.14em}
+footer a{color:#c9efec;text-decoration:none;padding:8px 0;display:inline-block;min-height:36px}
+footer a:hover{text-decoration:underline}
+footer p{margin:6px 0 0;font-size:13.5px}
+
+/* mobile action bar */
+.mobile-bar{position:fixed;left:0;right:0;bottom:0;z-index:110;display:none;grid-template-columns:1fr 1fr 1fr;background:rgba(11,31,42,.96);backdrop-filter:blur(12px);padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));box-shadow:0 -8px 30px rgba(0,0,0,.28)}
+.mobile-bar a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:#fff;text-decoration:none;font-weight:700;font-size:13px;min-height:60px;padding:8px 4px}
+.mobile-bar a svg{width:21px;height:21px}
+.mobile-bar a.wa{background:var(--wa)}
+.mobile-bar a:active{filter:brightness(1.2)}
+@media(max-width:860px){.mobile-bar{display:grid}}
+
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}
+  .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<div id="preload" role="status" aria-label="A carregar">
+  <div class="pre-inner">
+    <svg class="pre-prism" viewBox="0 0 100 90" aria-hidden="true"><polygon class="p1" points="50,2 50,64 4,88" fill="#115e59"/><polygon class="p2" points="50,2 96,88 50,64" fill="#2dd4bf"/><polygon class="p3" points="4,88 50,64 96,88" fill="#0f766e"/></svg>
+    <div class="pre-name">PRISMA</div>
+    <div class="pre-sub">Remodelações</div>
+    <div class="pre-bar" aria-hidden="true"><i></i></div>
+    <button type="button" id="preSkip">Saltar</button>
+  </div>
+</div>
+
+<header id="header">
+  <nav class="nav" aria-label="Navegação principal">
+    <a class="brand" href="#inicio" aria-label="PRISMA Remodelações — início">
+      <svg viewBox="0 0 100 90" aria-hidden="true"><polygon points="50,2 50,64 4,88" fill="#115e59"/><polygon points="50,2 96,88 50,64" fill="#2dd4bf"/><polygon points="4,88 50,64 96,88" fill="#0f766e"/></svg>
+      <span>PRISMA<small>REMODELAÇÕES</small></span>
+    </a>
+    <button id="menuBtn" type="button" aria-expanded="false" aria-controls="navLinks" aria-label="Abrir menu">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <div class="nav-links" id="navLinks">
+      <a href="#servicos">Serviços</a>
+      <a href="#sobre">Sobre</a>
+      <a href="#processo">Como trabalhamos</a>
+      <a href="#contactos">Contactos</a>
+      <a class="nav-cta" href="https://wa.me/351965097562?text=Ol%C3%A1%2C%20gostaria%20de%20pedir%20um%20or%C3%A7amento%20de%20remodela%C3%A7%C3%A3o." target="_blank" rel="noopener">Pedir orçamento</a>
+    </div>
+  </nav>
+</header>
+
+<main>
+<!-- HERO -->
+<section class="hero" id="inicio" style="padding:0">
+  <div class="hero-grid" aria-hidden="true"></div>
+  <div class="prism-stage" aria-hidden="true">
+    <svg viewBox="0 0 640 520">
+      <g class="prism-float">
+        <polygon points="320,40 320,360 90,470" fill="#115e59"/>
+        <polygon points="320,40 550,470 320,360" fill="#14b8a6"/>
+        <polygon points="90,470 320,360 550,470" fill="#0f766e"/>
+        <polygon points="320,40 320,360 550,470" fill="rgba(255,255,255,.10)"/>
+      </g>
+      <polygon class="beam b1" points="320,360 640,300 640,330" fill="rgba(45,212,191,.35)"/>
+      <polygon class="beam b2" points="320,360 640,370 640,398" fill="rgba(125,211,252,.30)"/>
+      <polygon class="beam b3" points="320,360 640,440 640,466" fill="rgba(253,224,171,.28)"/>
+      <line x1="0" y1="330" x2="300" y2="352" stroke="rgba(255,255,255,.55)" stroke-width="3" stroke-linecap="round"/>
+    </svg>
+  </div>
+  <div class="hero-inner">
+    <span class="hero-tag"><i aria-hidden="true"></i> Construção e remodelação · Viseu</span>
+    <h1><span class="l1">PRISMA</span><span class="l2">Remodelações</span></h1>
+    <p class="lead">Pequenas ou grandes reformas, com trabalho planeado e atenção aos mínimos detalhes — do pladur à pintura, da cerâmica à canalização.</p>
+    <div class="hero-ctas">
+      <a class="btn btn-wa" href="https://wa.me/351965097562?text=Ol%C3%A1%2C%20gostaria%20de%20pedir%20um%20or%C3%A7amento%20de%20remodela%C3%A7%C3%A3o." target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2Z"/></svg>
+        Pedir orçamento
+      </a>
+      <a class="btn btn-ghost" href="tel:+351965097562">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8.1 10a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.9.5 2.9.7a2 2 0 0 1 1.6 1.9Z"/></svg>
+        965 097 562
+      </a>
+    </div>
+    <div class="hero-meta">
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>R. Nova da Balsa 51, Viseu</span>
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Pladur · Canalização · Cerâmica · Pintura</span>
+    </div>
+  </div>
+  <div class="highlights">
+    <div class="row">
+      <div class="hl"><b>01</b><h2>Trabalho planeado</h2><p>Uma equipa preparada para executar cada obra de forma organizada, do início ao acabamento.</p></div>
+      <div class="hl"><b>02</b><h2>Atenção ao detalhe</h2><p>Acabamentos cuidados e atenção aos mínimos detalhes em cada fase da remodelação.</p></div>
+      <div class="hl"><b>03</b><h2>Contacto direto</h2><p>Fale diretamente com a equipa por telefone ou WhatsApp e peça o seu orçamento.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVIÇOS -->
+<section id="servicos">
+  <div class="wrap">
+    <p class="kicker reveal">Serviços</p>
+    <h2 class="title reveal">O que fazemos</h2>
+    <p class="sub reveal">Áreas de intervenção anunciadas pela PRISMA Remodelações para pequenas e grandes reformas em Viseu.</p>
+    <div class="svc-grid">
+      <article class="svc reveal"><span class="num">01</span>
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="1"/><path d="M9 4v16M15 4v16M3 12h18"/></svg></div>
+        <h3>Pladur</h3><p>Divisórias, tetos falsos e revestimentos em gesso cartonado para reorganizar os seus espaços.</p>
+      </article>
+      <article class="svc reveal"><span class="num">02</span>
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3s6 6.3 6 11a6 6 0 1 1-12 0c0-4.7 6-11 6-11Z"/></svg></div>
+        <h3>Canalização</h3><p>Instalação e reparação de canalização em cozinhas, casas de banho e remodelações completas.</p>
+      </article>
+      <article class="svc reveal"><span class="num">03</span>
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="8" height="8"/><rect x="13" y="3" width="8" height="8"/><rect x="3" y="13" width="8" height="8"/><rect x="13" y="13" width="8" height="8"/></svg></div>
+        <h3>Cerâmica</h3><p>Assentamento de cerâmica e azulejo em pavimentos e paredes, com acabamento cuidado.</p>
+      </article>
+      <article class="svc reveal"><span class="num">04</span>
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="13" height="6" rx="1"/><path d="M16 6h3a2 2 0 0 1 2 2v3h-8v3"/><rect x="11" y="14" width="4" height="7" rx="1"/></svg></div>
+        <h3>Pintura</h3><p>Pintura de interiores e exteriores para renovar o aspeto da sua casa ou espaço comercial.</p>
+      </article>
+      <article class="svc reveal"><span class="num">05</span>
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 11 9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></div>
+        <h3>Limpeza de fachada e telhado</h3><p>Limpeza e manutenção de fachadas e telhados para proteger e valorizar o edifício.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- SOBRE -->
+<section class="identity" id="sobre">
+  <div class="wrap grid">
+    <div class="reveal">
+      <p class="kicker">Sobre</p>
+      <h2 class="title">Uma equipa, várias frentes da obra</h2>
+      <p class="sub">A PRISMA Remodelações trabalha em construção e remodelação na zona de Viseu, reunindo numa só equipa as especialidades mais pedidas numa reforma — para que não tenha de coordenar vários profissionais.</p>
+      <ul class="checks">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" stroke-opacity=".4"/><path d="m8.5 12.5 2.5 2.5 5-5.5"/></svg>Pequenas ou grandes reformas, conforme a sua necessidade</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" stroke-opacity=".4"/><path d="m8.5 12.5 2.5 2.5 5-5.5"/></svg>Trabalho planeado, com atenção aos mínimos detalhes</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" stroke-opacity=".4"/><path d="m8.5 12.5 2.5 2.5 5-5.5"/></svg>Base em Viseu, na Rua Nova da Balsa</li>
+      </ul>
+      <div class="hero-ctas">
+        <a class="btn btn-wa" href="https://wa.me/351965097562?text=Ol%C3%A1%2C%20gostaria%20de%20pedir%20um%20or%C3%A7amento%20de%20remodela%C3%A7%C3%A3o." target="_blank" rel="noopener">Falar no WhatsApp</a>
+      </div>
+    </div>
+    <figure class="logo-card reveal" style="margin:0">
+      <img src="data:image/webp;base64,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" alt="Logótipo da PRISMA Remodelações: um prisma triangular em tons de verde-azulado" width="1024" height="1018" loading="lazy">
+      <figcaption>Identidade visual da PRISMA Remodelações</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- PROCESSO -->
+<section id="processo">
+  <div class="wrap">
+    <p class="kicker reveal">Como trabalhamos</p>
+    <h2 class="title reveal">Do primeiro contacto<br>ao acabamento</h2>
+    <div class="steps">
+      <article class="step reveal"><h3>Contacto</h3><p>Ligue ou envie uma mensagem no WhatsApp a explicar o que pretende remodelar.</p></article>
+      <article class="step reveal"><h3>Avaliação</h3><p>Conversamos sobre o espaço, as necessidades e as soluções mais adequadas.</p></article>
+      <article class="step reveal"><h3>Orçamento</h3><p>Recebe uma proposta para a obra, para decidir com toda a informação.</p></article>
+      <article class="step reveal"><h3>Execução</h3><p>A equipa executa o trabalho de forma planeada, com atenção ao detalhe.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACTOS -->
+<section id="contactos" style="padding-top:0">
+  <div class="wrap">
+    <p class="kicker reveal">Contactos</p>
+    <h2 class="title reveal">Peça o seu orçamento</h2>
+    <p class="sub reveal" style="margin-bottom:42px">Descreva a remodelação que tem em mente — respondemos pelo canal que preferir.</p>
+    <div class="contact-card reveal">
+      <div class="c-rows">
+        <div class="c-row">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8.1 10a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.9.5 2.9.7a2 2 0 0 1 1.6 1.9Z"/></svg></div>
+          <div><b>Telefone / WhatsApp</b><a href="tel:+351965097562">965 097 562</a><small>Chamada para a rede móvel nacional</small></div>
+        </div>
+        <div class="c-row">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></div>
+          <div><b>Morada</b><span class="v">R. Nova da Balsa 51</span><small>3510-008 Viseu</small></div>
+        </div>
+        <div class="c-row">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 11 9-7 9 7"/><path d="M5 10v10h14V10"/></svg></div>
+          <div><b>Zona de trabalho</b><span class="v">Viseu</span><small>Construção e remodelação</small></div>
+        </div>
+      </div>
+      <div class="c-actions">
+        <a class="btn btn-wa" href="https://wa.me/351965097562?text=Ol%C3%A1%2C%20gostaria%20de%20pedir%20um%20or%C3%A7amento%20de%20remodela%C3%A7%C3%A3o." target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2Z"/></svg>
+          Pedir orçamento no WhatsApp
+        </a>
+        <a class="btn btn-teal" href="tel:+351965097562">Ligar agora</a>
+        <a class="btn btn-outline" href="https://www.google.com/maps/search/?api=1&amp;query=PRISMA+Remodela%C3%A7%C3%B5es+R.+Nova+da+Balsa+51+3510-008+Viseu" target="_blank" rel="noopener">Como chegar</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap row">
+    <div>
+      <span class="fbrand">PRISMA <span style="color:#9fd8d2;font-weight:600;letter-spacing:.3em;font-size:11px">REMODELAÇÕES</span></span>
+      <p>R. Nova da Balsa 51, 3510-008 Viseu · <a href="tel:+351965097562" style="min-height:0;padding:0">965 097 562</a></p>
+    </div>
+    <div>
+      <a href="#servicos">Serviços</a> &nbsp;·&nbsp;
+      <a href="#contactos">Contactos</a> &nbsp;·&nbsp;
+      <a href="https://topcasa.pt/anuncios/viseu-nelas-ladrilhador-680" target="_blank" rel="noopener">Perfil TopCasa</a>
+    </div>
+  </div>
+</footer>
+
+<nav class="mobile-bar" aria-label="Ações rápidas">
+  <a href="tel:+351965097562">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8.1 10a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.9.5 2.9.7a2 2 0 0 1 1.6 1.9Z"/></svg>
+    Ligar
+  </a>
+  <a class="wa" href="https://wa.me/351965097562?text=Ol%C3%A1%2C%20gostaria%20de%20pedir%20um%20or%C3%A7amento%20de%20remodela%C3%A7%C3%A3o." target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2Z"/></svg>
+    WhatsApp
+  </a>
+  <a href="https://www.google.com/maps/search/?api=1&amp;query=PRISMA+Remodela%C3%A7%C3%B5es+R.+Nova+da+Balsa+51+3510-008+Viseu" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+    Como chegar
+  </a>
+</nav>
+
+<script>
+(function(){
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* Preload: curto, saltável, com timeout de segurança */
+  var pre = document.getElementById('preload');
+  var preDone = false;
+  function hidePre(){ if(preDone) return; preDone = true; pre.classList.add('done');
+    setTimeout(function(){ if(pre.parentNode) pre.parentNode.removeChild(pre); }, 600); }
+  document.getElementById('preSkip').addEventListener('click', hidePre);
+  pre.addEventListener('click', function(e){ if(e.target === pre) hidePre(); });
+  setTimeout(hidePre, reduced ? 60 : 1150);
+  setTimeout(hidePre, 2600); /* failsafe */
+
+  /* Header ao fazer scroll */
+  var header = document.getElementById('header');
+  function onScroll(){ header.classList.toggle('scrolled', window.scrollY > 40); }
+  window.addEventListener('scroll', onScroll, {passive:true}); onScroll();
+
+  /* Menu móvel */
+  var btn = document.getElementById('menuBtn'), links = document.getElementById('navLinks');
+  btn.addEventListener('click', function(){
+    var open = links.classList.toggle('open');
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    btn.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu');
+  });
+  links.addEventListener('click', function(e){
+    if(e.target.closest('a')){ links.classList.remove('open'); btn.setAttribute('aria-expanded','false'); }
+  });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape' && links.classList.contains('open')){
+      links.classList.remove('open'); btn.setAttribute('aria-expanded','false'); btn.focus();
+    }
+  });
+
+  /* Revelar ao entrar no ecrã + pausar animação da hero fora do ecrã */
+  var hero = document.querySelector('.hero');
+  if('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); }
+      });
+    }, {threshold:.14});
+    document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+
+    var heroIo = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){ hero.classList.toggle('playing', en.isIntersecting && !reduced); });
+    }, {threshold:.05});
+    heroIo.observe(hero);
+  } else {
+    document.querySelectorAll('.reveal').forEach(function(el){ el.classList.add('in'); });
+  }
+  document.addEventListener('visibilitychange', function(){
+    hero.classList.toggle('playing', !document.hidden && !reduced && window.scrollY < window.innerHeight);
+  });
+})();
+</script>
+</body>
+</html>
